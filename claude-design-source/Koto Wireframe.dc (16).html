@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  * { box-sizing: border-box; }
+  @keyframes recPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+</style>
+</helmet>
+
+<div style="position: relative; min-height: 100vh; font-family: Helvetica, Arial, sans-serif; color: #111; background: #fff; display: {{ homeDisplay }};">
+
+  <!-- HEADER -->
+  <header style="position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: {{ headerPadding }}; border-bottom: 1px solid #111; background: #fff;">
+    <div style="border: 1px solid #111; padding: 6px 14px; font-family: 'Courier New', monospace; font-size: 12px; letter-spacing: 0.06em;">LOGO</div>
+    <button onClick="{{ toggleMenu }}" style="display: flex; flex-direction: column; gap: 5px; width: 32px; height: 24px; justify-content: center; background: none; border: none; cursor: pointer; padding: 0;" style-hover="opacity: 0.6;">
+      <span style="display: block; height: 2px; width: 100%; background: #111;"></span>
+      <span style="display: block; height: 2px; width: 100%; background: #111;"></span>
+      <span style="display: block; height: 2px; width: 70%; background: #111;"></span>
+    </button>
+  </header>
+
+  <!-- MENU OVERLAY -->
+  <div style="{{ menuOverlayStyle }}">
+    <button onClick="{{ closeMenu }}" style="position: absolute; top: 24px; right: {{ menuClosePos }}; background: none; border: 1px solid #111; width: 36px; height: 36px; font-size: 18px; cursor: pointer; font-family: 'Courier New', monospace;" style-hover="background: #111; color: #fff;">×</button>
+    <nav style="display: flex; flex-direction: column; gap: 18px; margin-bottom: 48px;">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="6">
+        <div style="font-size: 34px; font-family: 'Courier New', monospace; letter-spacing: -0.01em; cursor: default; padding: 4px 0; border-bottom: 1px dashed transparent;" style-hover="border-bottom: 1px dashed #999; opacity: 0.5;">{{ item }}</div>
+      </sc-for>
+    </nav>
+    <div style="font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.08em; color: #777; margin-bottom: 10px;">CHANNELS</div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <sc-for list="{{ channels }}" as="ch" hint-placeholder-count="4">
+        <div style="font-size: 15px; color: #555; cursor: default;" style-hover="color: #111;">{{ ch }}</div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section style="padding: {{ sectionPadding }}; border-bottom: 1px solid #111;">
+    
+    <h1 style="font-size: {{ h1Size }}; line-height: 1.02; margin: 0 0 22px 0; font-weight: 700;">We are the studio.</h1>
+    <p style="max-width: 640px; font-size: 17px; line-height: 1.6; color: #333; margin: 0 0 40px 0;">We make ambitious ideas for ambitious brands. Five offices, one studio, united by craft and collaboration. Placeholder body copy for the wireframe.</p>
+
+    
+  </section>
+
+  <!-- FEATURED WORK — SCROLL-LINKED SHOWCASE -->
+  <section id="wf-scroll-section" style="position: relative; height: {{ featuredSectionHeight }}; margin-top: {{ featuredSectionGap }};">
+    <div style="position: sticky; top: 0; height: 100vh; display: flex; flex-direction: {{ featuredDirection }}; overflow: hidden; background: #0a0a0a; color: #fff; border-bottom: 1px solid #111;">
+      <div style="flex: 0 0 {{ leftColWidth }}; padding: {{ sectionPadding }}; display: flex; flex-direction: column; justify-content: center; gap: 22px;">
+        
+        <div style="font-size: 15px; color: #888;">Our work</div>
+        <div>
+          <div style="height: {{ titleSlotHeightPx }}px; overflow: hidden; position: relative; margin-bottom: 20px;">
+            <div ref="{{ titleTrackRef }}">
+              <sc-for list="{{ projectList }}" as="proj" hint-placeholder-count="4">
+                <div style="height: {{ titleSlotHeightPx }}px; line-height: {{ titleSlotHeightPx }}px; font-size: {{ h2Size }}; font-weight: 700; white-space: nowrap; overflow: hidden; margin: 0;">{{ proj.name }}</div>
+              </sc-for>
+            </div>
+          </div>
+          <p style="max-width: 420px; font-size: 15px; line-height: 1.6; color: #bbb; margin: 0 0 26px 0;">{{ activeProjectDesc }}</p>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 36px; height: 36px; border: 1px solid #555; background: repeating-linear-gradient(135deg, #222, #222 4px, #111 4px, #111 8px); flex-shrink: 0;"></div>
+            <div>
+              <div style="font-size: 14px; font-weight: 700;">{{ activeProjectName }}</div>
+              <div style="font-family: 'Courier New', monospace; font-size: 11px; color: #888;">{{ activeProjectTag }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="wf-media-trigger" onClick="{{ onMediaTriggerClick }}" disabled="{{ transitioning }}" aria-label="{{ mediaTriggerLabel }}" style="flex: 1; position: relative; min-height: 240px; overflow: hidden; background: none; border: none; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; display: block; visibility: {{ homeMediaVisibility }};">
+        <div style="{{ wipeOutgoingClipStyle }}">
+          <div style="{{ wipeOutgoingLabelStyle }}">[ VIDEO / IMAGE — {{ wipeOutgoingName }} ]</div>
+          <img src="uploads/Group%2087.png" alt="" style="{{ wipeOutgoingArtStyle }}">
+        </div>
+        <div style="{{ wipeIncomingClipStyle }}">
+          <div style="{{ wipeIncomingLabelStyle }}">[ VIDEO / IMAGE — {{ wipeIncomingName }} ]</div>
+          <img src="uploads/Group%2087.png" alt="" style="{{ wipeIncomingArtStyle }}">
+        </div>
+        <div style="position: absolute; bottom: 20px; right: 20px; font-family: 'Courier New', monospace; font-size: 11px; color: #666; z-index: 200;">{{ activeCounter }}</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- WORK GRID -->
+  <section style="padding: {{ sectionPadding }};">
+    
+    <div style="display: grid; grid-template-columns: {{ gridColumns }}; gap: 24px;">
+      <sc-for list="{{ gridItems }}" as="item" hint-placeholder-count="4">
+        
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding: {{ sectionPadding }}; border-top: 1px solid #111; display: flex; flex-direction: {{ footerDirection }}; justify-content: space-between; gap: 24px; font-family: 'Courier New', monospace; font-size: 12px; color: #777;">
+    <div>© 2026 STUDIO WIREFRAME</div>
+    <div style="display: flex; gap: 18px;">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="6">
+        <div style="cursor: default;" style-hover="color: #111;">{{ item }}</div>
+      </sc-for>
+    </div>
+  </footer>
+
+</div>
+
+<!-- PROJECT DETAIL VIEW: persistent left rail + right-column media/case-study -->
+<div id="wf-project-shell" tabindex="-1" style="display: {{ projectDisplay }}; {{ projectShellStyle }}">
+  <aside style="{{ railStyle }}">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 28px; flex-shrink: 0;">
+      <div style="border: 1px solid #444; padding: 5px 10px; font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.06em; color: #f4f4f4;">LOGO</div>
+      <button type="button" onClick="{{ onBackClick }}" aria-label="Back to homepage" style="background: none; border: 1px solid #444; padding: 6px 12px; font-family: 'Courier New', monospace; font-size: 11px; color: #f4f4f4; cursor: pointer;" style-hover="background: #f4f4f4; color: #111;">← Work</button>
+    </div>
+    <div style="opacity: {{ railOpacity }}; transform: {{ railTransform }}; transition: {{ railTransitionCss }};">
+      <div style="font-family: 'Courier New', monospace; font-size: 11px; color: #999; margin-bottom: 10px; letter-spacing: 0.06em;">{{ selectedProjectCategory }} · {{ selectedProjectYear }}</div>
+      <h1 id="wf-detail-heading" tabindex="-1" style="font-size: 22px; line-height: 1.2; margin: 0 0 8px 0; font-weight: 700; color: #f4f4f4;">{{ selectedProjectName }}</h1>
+      <div style="font-size: 13px; color: #aaa; margin-bottom: 32px;">{{ selectedProjectSubtitle }}</div>
+      <nav ref="{{ sectionNavRef }}" aria-label="Case study sections" style="{{ sectionNavStyle }}">
+        <sc-for list="{{ sectionNavItems }}" as="navItem" hint-placeholder-count="5">
+          <button type="button" data-card="{{ navItem.id }}" onClick="{{ navItem.onClick }}" aria-current="{{ navItem.ariaCurrent }}" style="{{ navItem.cardStyle }}" style-focus="outline: 2px solid #f4f4f4; outline-offset: 2px;">
+            <span data-card-label="{{ navItem.id }}" style="{{ navItem.labelStyle }}">{{ navItem.title }}</span>
+            <span data-card-icon="{{ navItem.id }}" style="{{ navItem.iconStyle }}"></span>
+          </button>
+        </sc-for>
+      </nav>
+    </div>
+  </aside>
+
+  <main style="{{ mainStyle }}">
+    <div id="wf-detail-media" style="{{ mediaStyle }}">
+      <div style="font-family: 'Courier New', monospace; font-size: 13px; color: #666; letter-spacing: 0.06em;">[ VIDEO / IMAGE — {{ selectedProjectName }} ]</div>
+    </div>
+
+    <section style="{{ introStyle }}">
+      <div style="opacity: {{ railOpacity }}; transform: {{ railTransform }}; transition: {{ railTransitionCss }};">
+        <h2 style="font-size: 22px; line-height: 1.3; margin: 0; font-weight: 700; color: #f4f4f4;">{{ selectedProjectIntroHeading }}</h2>
+      </div>
+      <div style="opacity: {{ railOpacity }}; transform: {{ railTransform }}; transition: {{ railTransitionCss }};">
+        <p style="font-size: 15px; line-height: 1.7; color: #ccc; margin: 0;">{{ selectedProjectIntro }}</p>
+      </div>
+    </section>
+
+    <sc-for list="{{ selectedProjectSections }}" as="sec" hint-placeholder-count="5">
+      <section id="{{ sec.id }}" style="{{ sec.sectionStyle }}">
+        <div style="font-family: 'Courier New', monospace; font-size: 11px; color: #888; margin-bottom: 10px; letter-spacing: 0.06em;">[ {{ sec.title }} ]</div>
+        <h3 style="font-size: 26px; margin: 0 0 16px 0; font-weight: 700; color: #f4f4f4;">{{ sec.title }}</h3>
+
+        <sc-if value="{{ sec.isTextMedia }}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: {{ sec.textMediaColumns }}; gap: 24px; align-items: start;">
+            <p style="font-size: 15px; line-height: 1.7; color: #ccc; margin: 0;">{{ sec.body }}</p>
+            <div style="width: 100%; aspect-ratio: 4/3; background: repeating-linear-gradient(135deg, #2a2a2a, #2a2a2a 10px, #1a1a1a 10px, #1a1a1a 20px); border: 1px solid #333; display: flex; align-items: center; justify-content: center;">
+              <div style="font-family: 'Courier New', monospace; font-size: 11px; color: #777;">[ IMAGE ]</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ sec.isFullMedia }}" hint-placeholder-val="{{ false }}">
+          <p style="font-size: 15px; line-height: 1.7; color: #ccc; margin: 0 0 24px 0; max-width: 720px;">{{ sec.body }}</p>
+          <div style="width: 100%; aspect-ratio: 21/9; background: repeating-linear-gradient(135deg, #2a2a2a, #2a2a2a 10px, #1a1a1a 10px, #1a1a1a 20px); border: 1px solid #333; display: flex; align-items: center; justify-content: center;">
+            <div style="font-family: 'Courier New', monospace; font-size: 11px; color: #777;">[ FULL-WIDTH IMAGE ]</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ sec.isTwoUp }}" hint-placeholder-val="{{ false }}">
+          <p style="font-size: 15px; line-height: 1.7; color: #ccc; margin: 0 0 24px 0; max-width: 720px;">{{ sec.body }}</p>
+          <div style="display: grid; grid-template-columns: {{ sec.twoUpColumns }}; gap: 16px;">
+            <div style="width: 100%; aspect-ratio: 4/3; background: repeating-linear-gradient(135deg, #2a2a2a, #2a2a2a 10px, #1a1a1a 10px, #1a1a1a 20px); border: 1px solid #333; display: flex; align-items: center; justify-content: center;">
+              <div style="font-family: 'Courier New', monospace; font-size: 11px; color: #777;">[ IMAGE ]</div>
+            </div>
+            <div style="width: 100%; aspect-ratio: 4/3; background: repeating-linear-gradient(135deg, #2a2a2a, #2a2a2a 10px, #1a1a1a 10px, #1a1a1a 20px); border: 1px solid #333; display: flex; align-items: center; justify-content: center;">
+              <div style="font-family: 'Courier New', monospace; font-size: 11px; color: #777;">[ IMAGE ]</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ sec.isQuote }}" hint-placeholder-val="{{ false }}">
+          <blockquote style="font-size: 28px; line-height: 1.35; font-weight: 700; margin: 0 0 24px 0; max-width: 640px; color: #f4f4f4;">{{ sec.quote }}</blockquote>
+          <p style="font-size: 15px; line-height: 1.7; color: #ccc; margin: 0; max-width: 640px;">{{ sec.body }}</p>
+        </sc-if>
+
+        <sc-if value="{{ sec.isMetrics }}" hint-placeholder-val="{{ false }}">
+          <p style="font-size: 15px; line-height: 1.7; color: #ccc; margin: 0 0 32px 0; max-width: 640px;">{{ sec.body }}</p>
+          <div style="display: flex; gap: {{ metricsGap }}; flex-wrap: wrap;">
+            <sc-for list="{{ sec.metrics }}" as="m" hint-placeholder-count="3">
+              <div>
+                <div style="font-size: 36px; font-weight: 700; color: #f4f4f4;">{{ m.value }}</div>
+                <div style="font-family: 'Courier New', monospace; font-size: 11px; color: #999; margin-top: 4px;">{{ m.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </section>
+    </sc-for>
+  </main>
+</div>
+
+<!-- SHARED-ELEMENT TRANSITION OVERLAY -->
+<sc-if value="{{ overlayVisible }}" hint-placeholder-val="{{ false }}">
+  <div aria-hidden="true" style="{{ overlayStyle }}">
+    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+      <div style="font-family: 'Courier New', monospace; font-size: 13px; color: #666; letter-spacing: 0.06em; white-space: nowrap;">[ VIDEO / IMAGE — {{ selectedProjectName }} ]</div>
+    </div>
+  </div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // Single source of truth for all transition timing so the CSS and the JS completion
+  // timers can never drift apart.
+  _titleTrackRef = React.createRef();
+  _sectionNavRef = React.createRef();
+
+  // --- Section-card nav geometry ---
+  CARD_COMPACT_H = 34;
+  CARD_EXPANDED_H = 176;
+  CARD_GAP = 4;
+  CARD_HANDOFF_START = 0.58;
+  CARD_LABEL_MIN = 10;
+  CARD_LABEL_MAX = 30;
+  CARD_RADIUS_MIN = 6;
+  CARD_RADIUS_MAX = 9;
+  CARD_LABEL_TOP_MIN = 10;
+  CARD_LABEL_TOP_MAX = 15;
+  CARD_LABEL_LEFT_MIN = 10;
+  CARD_LABEL_LEFT_MAX = 12;
+  FIRST_ACTIVATION_START = 0.05;
+  FIRST_ACTIVATION_END = 0.28;
+
+  // Gentle ease-in-out for card height/typography only — slow start, smooth
+  // acceleration, slow settle. The dot deliberately does NOT use this.
+  cardEase(t) {
+    t = Math.min(1, Math.max(0, t));
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  CARD_TRACK_MIN = -0.01;
+  CARD_TRACK_MAX = -0.045;
+
+  // Centralised card palette — the single place to change card colours later.
+  // Swap PALETTE_MODE to 'solid' (one solid colour per section) or 'gradient'
+  // (chained 135deg gradients, each card starting on the previous card's end colour).
+  PALETTE_MODE = 'neutral';
+  PALETTE_STOPS = ['#2f3ba2', '#5b46b8', '#8f3f9e', '#b8437a', '#c9584a'];
+
+  cardColors(i, count) {
+    if (this.PALETTE_MODE === 'solid') {
+      const bg = this.PALETTE_STOPS[i % this.PALETTE_STOPS.length];
+      return { inactiveBg: bg, inactiveText: '#f4f4f4', activeBg: bg, activeText: '#fff', dot: '#fff' };
+    }
+    if (this.PALETTE_MODE === 'gradient') {
+      const a = this.PALETTE_STOPS[i % this.PALETTE_STOPS.length];
+      const b = this.PALETTE_STOPS[(i + 1) % this.PALETTE_STOPS.length];
+      const g = `linear-gradient(135deg, ${a}, ${b})`;
+      return { inactiveBg: g, inactiveText: '#f4f4f4', activeBg: g, activeText: '#fff', dot: '#fff' };
+    }
+    return { inactiveBg: '#1e1e1e', inactiveText: '#cfcfcf', activeBg: '#f1f1ef', activeText: '#111', dot: '#111' };
+  }
+
+  // --- Semantic section icons -------------------------------------------------
+  // One shared renderer: markup is built once per card and cached on the element;
+  // the rAF loop then only writes dashoffsets/attributes, never rebuilding DOM.
+  // Relative scroll dwell per project transition (Alpha→Beta, Beta→Gamma, Gamma→Delta).
+  PROJECT_DWELL = [1.1, 1, 1];
+
+  ICON_SIZE = 32;
+  ICON_ATTRS = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+  ICON_MAP = {
+    problem: 'alert', challenge: 'alert',
+    solution: 'lightbulb',
+    research: 'documentsearch',
+    direction: 'route', strategy: 'route',
+    evolution: 'transform', identity: 'transform',
+    finaldesign: 'uicard', application: 'uicard',
+    validation: 'checklist',
+    outcomes: 'charttrophy', outcome: 'charttrophy'
+  };
+
+  // Chart and trophy share a 20-point structure so one path can reorganise between
+  // them — a real geometric morph, not a crossfade of two stacked shapes.
+  CHART_PTS = [[4,18],[5.67,16.17],[7.33,14.33],[9,12.5],[10.33,13.5],[11.67,14.5],[13,15.5],[15.31,12.17],[17.66,8.83],[20,5.5],[20,5.5],[17.66,8.83],[15.31,12.17],[13,15.5],[11.67,14.5],[10.33,13.5],[9,12.5],[7.33,14.33],[5.67,16.17],[4,18]];
+  TROPHY_PTS = [[7.5,19],[8.5,15.2],[11,15],[11,12.2],[10,11.4],[8.4,9.6],[7.4,7],[7,4.5],[9.3,4.5],[12,4.5],[14.7,4.5],[17,4.5],[16.6,7],[15.6,9.6],[14,11.4],[13,12.2],[13,15],[15.5,15.2],[16.5,19],[12,19.6]];
+
+  iconKindFor(id) {
+    return this.ICON_MAP[String(id).toLowerCase().replace(/[^a-z]/g, '')] || 'alert';
+  }
+
+  iconMarkup(kind) {
+    const a = this.ICON_ATTRS;
+    const open = `<svg viewBox="0 0 24 24" width="100%" height="100%" ${a}>`;
+    if (kind === 'alert') {
+      // Exclamation is fixed; only the ring draws, so 0% shows no arc at all.
+      return `${open}<circle data-draw="ring" cx="12" cy="12" r="9"/><line x1="12" y1="7.2" x2="12" y2="13"/><circle cx="12" cy="16.4" r="0.8" fill="currentColor" stroke="none"/></svg>`;
+    }
+    if (kind === 'lightbulb') {
+      const cx = 12, cy = 10.6, r0 = 6.4, r1 = 8.6;
+      const rays = [180, -135, -90, -45, 0].map((deg, n) => {
+        const th = deg * Math.PI / 180;
+        const x1 = (cx + r0 * Math.cos(th)).toFixed(2), y1 = (cy + r0 * Math.sin(th)).toFixed(2);
+        const x2 = (cx + r1 * Math.cos(th)).toFixed(2), y2 = (cy + r1 * Math.sin(th)).toFixed(2);
+        return `<line data-ray="${n}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+      }).join('');
+      return `${open}<path d="M9.3 13.7a4.2 4.2 0 1 1 5.4 0c-.6.5-.95 1.15-1.05 1.8h-3.3c-.1-.65-.45-1.3-1.05-1.8z"/><path d="M10.5 17.3h3"/><path d="M11.1 19.2h1.8"/>${rays}</svg>`;
+    }
+    if (kind === 'documentsearch') {
+      // Dog-ear shares its exact vertices with the outline, so the corner aligns.
+      return `${open}<path d="M4.6 3.6h6.6l3.4 3.4v12.9h-10z"/><path d="M11.2 3.6v3.4h3.4"/><circle cx="16.6" cy="15.4" r="3.1"/><line x1="18.9" y1="17.6" x2="20.6" y2="19.3"/><line data-ev="0" x1="6.8" y1="9.9" x2="12.2" y2="9.9"/><line data-ev="1" x1="6.8" y1="12.4" x2="12.2" y2="12.4"/><line data-ev="2" x1="6.8" y1="14.9" x2="11.4" y2="14.9"/></svg>`;
+    }
+    if (kind === 'route') {
+      return `${open}<path data-route d="M5.6 17.4C9.4 16.8 8.6 9.4 13 8.6S17.6 9.2 18.6 6.6" stroke-dasharray="0.1 3"/><circle cx="5.6" cy="17.4" r="3"/><circle cx="18.6" cy="6.6" r="3"/><circle data-travel cx="5.6" cy="17.4" r="1" fill="currentColor" stroke="none"/></svg>`;
+    }
+    if (kind === 'transform') {
+      // One object; only rx changes, so circle → square is a continuous morph.
+      return `${open}<rect data-morph x="4.5" y="4.5" width="15" height="15" rx="7.5"/></svg>`;
+    }
+    if (kind === 'uicard') {
+      return `${open}<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><rect data-ui="0" x="6" y="7" width="12" height="5.6" rx="1"/><line data-ui="1" x1="6" y1="15.1" x2="15.2" y2="15.1"/><line data-ui="2" x1="6" y1="17.3" x2="11.6" y2="17.3"/></svg>`;
+    }
+    if (kind === 'checklist') {
+      const rows = [6.5, 12, 17.5];
+      return `${open}${rows.map((y) => `<line x1="10.4" y1="${y}" x2="19.4" y2="${y}"/>`).join('')}${rows.map((y, n) => `<path data-check="${n}" d="M4.2 ${y - 0.2}l1.4 1.5 2.6-3"/>`).join('')}</svg>`;
+    }
+    // charttrophy
+    return `${open}<path data-morph2 d="${this.ptsToPath(this.CHART_PTS)}"/><path data-handle="0" d="M7.2 5.2c-2.4 0-3.5 1.3-3.5 2.8 0 2 1.8 3.3 3.9 3.7"/><path data-handle="1" d="M16.8 5.2c2.4 0 3.5 1.3 3.5 2.8 0 2-1.8 3.3-3.9 3.7"/>${[[4,18],[9,12.5],[13,15.5],[20,5.5]].map((pt, n) => `<circle data-pt="${n}" cx="${pt[0]}" cy="${pt[1]}" r="0" fill="currentColor" stroke="none"/>`).join('')}</svg>`;
+  }
+
+  ptsToPath(pts) {
+    return pts.map((pt, n) => `${n ? 'L' : 'M'}${pt[0].toFixed(2)} ${pt[1].toFixed(2)}`).join(' ') + ' Z';
+  }
+
+  buildIcon(host, kind) {
+    host.innerHTML = this.iconMarkup(kind);
+    const svg = host.firstChild;
+    const cache = { kind, svg, draws: [] };
+    // Pre-measure every drawable so the loop never calls getTotalLength().
+    svg.querySelectorAll('[data-draw],[data-ray],[data-ev],[data-check],[data-ui],[data-handle]').forEach((el) => {
+      let len = 0;
+      try { len = el.getTotalLength ? el.getTotalLength() : 0; } catch (err) { len = 0; }
+      if (!len) len = 24;
+      el.style.opacity = '0';
+      el.style.strokeDasharray = String(len);
+      el.style.strokeDashoffset = String(len);
+      cache.draws.push({ el, len });
+    });
+    cache.route = svg.querySelector('[data-route]');
+    cache.travel = svg.querySelector('[data-travel]');
+    cache.morph = svg.querySelector('[data-morph]');
+    cache.morph2 = svg.querySelector('[data-morph2]');
+    cache.pts = Array.from(svg.querySelectorAll('[data-pt]'));
+    if (cache.route && cache.route.getTotalLength) { try { cache.routeLen = cache.route.getTotalLength(); } catch (err) { cache.routeLen = 0; } }
+    host.__icon = cache;
+    return cache;
+  }
+
+  // Draw helper: maps t into [from,to] and sets the dashoffset for one element.
+  drawAt(entry, t, from, to) {
+    const k = Math.min(1, Math.max(0, (t - from) / Math.max(0.0001, to - from)));
+    // Round caps paint a dot even at zero dash length, so a fully-undrawn stroke must
+    // be hidden outright rather than merely reduced to nothing.
+    entry.el.style.opacity = k <= 0.001 ? '0' : '1';
+    if (k >= 0.999) {
+      entry.el.style.strokeDasharray = 'none';
+      entry.el.style.strokeDashoffset = '0';
+      return;
+    }
+    entry.el.style.strokeDasharray = String(entry.len);
+    entry.el.style.strokeDashoffset = String(entry.len * (1 - k));
+  }
+
+  updateIcon(host, t) {
+    const c = host.__icon;
+    if (!c) return;
+    const byAttr = (name, val) => c.draws.find((d) => d.el.getAttribute(name) === val);
+    if (c.kind === 'alert') {
+      const ring = byAttr('data-draw', 'ring');
+      if (ring) this.drawAt(ring, t, 0, 1);
+    } else if (c.kind === 'lightbulb') {
+      for (let n = 0; n < 5; n++) {
+        const e = byAttr('data-ray', String(n));
+        if (e) this.drawAt(e, t, 0.1 + n * 0.14, 0.45 + n * 0.14);
+      }
+    } else if (c.kind === 'documentsearch') {
+      for (let n = 0; n < 3; n++) {
+        const e = byAttr('data-ev', String(n));
+        if (e) this.drawAt(e, t, 0.12 + n * 0.26, 0.42 + n * 0.26);
+      }
+    } else if (c.kind === 'route') {
+      if (c.travel && c.route && c.routeLen) {
+        const pt = c.route.getPointAtLength(c.routeLen * t);
+        c.travel.setAttribute('cx', pt.x.toFixed(2));
+        c.travel.setAttribute('cy', pt.y.toFixed(2));
+      }
+    } else if (c.kind === 'transform') {
+      if (c.morph) c.morph.setAttribute('rx', (7.5 - 5.5 * this.cardEase(t)).toFixed(2));
+    } else if (c.kind === 'uicard') {
+      for (let n = 0; n < 3; n++) {
+        const e = byAttr('data-ui', String(n));
+        if (e) this.drawAt(e, t, 0.08 + n * 0.28, 0.42 + n * 0.28);
+      }
+    } else if (c.kind === 'checklist') {
+      const win = [[0.18, 0.35], [0.48, 0.65], [0.78, 0.95]];
+      for (let n = 0; n < 3; n++) {
+        const e = byAttr('data-check', String(n));
+        if (e) this.drawAt(e, t, win[n][0], win[n][1]);
+      }
+    } else if (c.kind === 'charttrophy') {
+      // Line draws through 0 → 0.67, then the same path reorganises into the trophy
+      // across the final third — long enough for the morph to read clearly.
+      const m = this.cardEase(Math.min(1, Math.max(0, (t - 0.67) / 0.33)));
+      if (c.morph2) {
+        if (m > 0) {
+          const pts = this.CHART_PTS.map((pt, n) => [
+            pt[0] + (this.TROPHY_PTS[n][0] - pt[0]) * m,
+            pt[1] + (this.TROPHY_PTS[n][1] - pt[1]) * m
+          ]);
+          c.morph2.setAttribute('d', this.ptsToPath(pts));
+          c.morph2.style.opacity = '1';
+          c.morph2.style.strokeDasharray = 'none';
+          c.morph2.style.strokeDashoffset = '0';
+        } else {
+          c.morph2.setAttribute('d', this.ptsToPath(this.CHART_PTS));
+          if (!c.chartLen) c.chartLen = (c.morph2.getTotalLength ? c.morph2.getTotalLength() : 96) || 96;
+          // The path traces forward then back over identical points (so it can morph into
+          // the closed trophy). A plain dashoffset would hide the forward trace but leave
+          // the return trace drawn over the same pixels, defeating the draw-on. Instead
+          // reveal [0,x] and its mirror [L-x,L] together, so it reads as one growing line.
+          const L = c.chartLen;
+          const x = (L / 2) * Math.min(1, t / 0.67);
+          c.morph2.style.opacity = x <= 0.01 ? '0' : '1';
+          c.morph2.style.strokeDasharray = `${x} ${Math.max(0, L - 2 * x)} ${x}`;
+          c.morph2.style.strokeDashoffset = '0';
+        }
+      }
+      for (let n = 0; n < 2; n++) {
+        const e = byAttr('data-handle', String(n));
+        if (e) this.drawAt(e, m, 0.25, 1);
+      }
+      c.pts.forEach((dot, n) => {
+        // Data points are the chart's resting structure — present from 0% so the icon
+        // reads as a chart before the line draws — then absorbed by the trophy morph.
+        const reached = Math.min(1, Math.max(0, (t / 0.67) * 4 - n));
+        dot.setAttribute('r', ((0.75 + 0.4 * reached) * (1 - m)).toFixed(2));
+      });
+    }
+  }
+
+  // Continuous, scroll-linked card nav. Runs off rAF (not renderVals) so the dot and the
+  // card-to-card height handoff track scroll 1:1 instead of stepping at the 120ms poll.
+  updateProjectSectionProgress() {
+    const nav = this._sectionNavRef && this._sectionNavRef.current;
+    if (!nav || this.state.view !== 'project' || this.state.isMobile) return;
+    const cards = Array.from(nav.querySelectorAll('[data-card]'));
+    if (!cards.length) return;
+
+    const marker = window.scrollY + window.innerHeight * 0.35;
+    const geo = cards.map((btn) => {
+      const sec = document.getElementById(btn.getAttribute('data-card'));
+      if (!sec) return null;
+      const top = sec.getBoundingClientRect().top + window.scrollY;
+      return { top, height: Math.max(1, sec.offsetHeight) };
+    });
+    if (geo.some((g) => !g)) return;
+
+    // Active = last section whose top has passed the viewport marker; p = local progress.
+    let active = 0;
+    for (let i = 0; i < geo.length; i++) if (marker >= geo[i].top) active = i;
+    // The final section has no scroll runway beneath it, so the marker can never travel
+    // its full height and p would saturate well below 1 (leaving back-loaded animations
+    // like the trophy unreachable). Divide by the scroll distance actually available.
+    let span = geo[active].height;
+    if (active === geo.length - 1) {
+      const maxMarker = (document.documentElement.scrollHeight - window.innerHeight) + window.innerHeight * 0.35;
+      span = Math.min(span, Math.max(1, maxMarker - geo[active].top));
+    }
+    const p = Math.min(1, Math.max(0, (marker - geo[active].top) / span));
+
+    const expandedH = this.CARD_EXPANDED_H;
+
+    const reduced = this.prefersReducedMotion();
+    const hs = this.CARD_HANDOFF_START;
+    // Final stretch of a section hands height/emphasis over continuously, so the outgoing
+    // and incoming cards trade space in one motion rather than collapse-then-expand.
+    const raw = p <= hs ? 0 : Math.min(1, Math.max(0, (p - hs) / (1 - hs)));
+    const handoff = reduced ? 0 : this.cardEase(raw);
+
+    cards.forEach((btn, i) => {
+      let e = 0;
+      const isLast = active === cards.length - 1;
+      // The final card has no successor to hand its space to, so it must stay expanded
+      // instead of collapsing into nothing at the end of the page.
+      if (i === active) e = isLast ? 1 : 1 - handoff;
+      else if (i === active + 1) e = handoff;
+      if (reduced) e = i === active ? 1 : 0;
+      // Before the reader has actually entered the first section (hero + intro), every
+      // card stays compact — the first card isn't "active" just by being first.
+      if (i === 0 && active === 0) {
+        const a0 = this.FIRST_ACTIVATION_START;
+        const a1 = this.FIRST_ACTIVATION_END;
+        if (p < a0) e = 0;
+        else if (p < a1) {
+          const t = (p - a0) / (a1 - a0);
+          e = Math.min(e, reduced ? 1 : this.cardEase(t));
+        }
+      }
+
+      const h = this.CARD_COMPACT_H + e * (expandedH - this.CARD_COMPACT_H);
+      const id = btn.getAttribute('data-card');
+      const label = nav.querySelector(`[data-card-label="${id}"]`);
+      const icon = nav.querySelector(`[data-card-icon="${id}"]`);
+      const c = this.cardColors(i, cards.length);
+      btn.style.height = `${h}px`;
+      btn.style.borderRadius = `${this.CARD_RADIUS_MIN + e * (this.CARD_RADIUS_MAX - this.CARD_RADIUS_MIN)}px`;
+      // Threshold, not midpoint: the outgoing card keeps its active treatment until it is
+      // almost fully collapsed, so no intermediate large dark card appears mid-handoff.
+      const visuallyActive = e > 0.015;
+      // Completed sections read slightly quieter than upcoming ones.
+      btn.style.opacity = i < active ? '0.72' : '1';
+      if (this.PALETTE_MODE === 'neutral') {
+        btn.style.background = visuallyActive ? c.activeBg : c.inactiveBg;
+        btn.style.color = visuallyActive ? c.activeText : c.inactiveText;
+      }
+      if (label) {
+        label.style.fontSize = `${this.CARD_LABEL_MIN + e * (this.CARD_LABEL_MAX - this.CARD_LABEL_MIN)}px`;
+        label.style.fontWeight = String(Math.round((500 + e * 300) / 100) * 100);
+        label.style.top = `${this.CARD_LABEL_TOP_MIN + e * (this.CARD_LABEL_TOP_MAX - this.CARD_LABEL_TOP_MIN)}px`;
+        label.style.left = `${this.CARD_LABEL_LEFT_MIN + e * (this.CARD_LABEL_LEFT_MAX - this.CARD_LABEL_LEFT_MIN)}px`;
+        label.style.letterSpacing = `${this.CARD_TRACK_MIN + e * (this.CARD_TRACK_MAX - this.CARD_TRACK_MIN)}em`;
+      }
+      if (icon) {
+        if (!icon.__icon) this.buildIcon(icon, this.iconKindFor(id));
+        icon.style.opacity = String(Math.min(1, Math.max(0, (e - 0.05) / 0.35)));
+        // Icon progress is remapped from this card's OWN activation point to its handoff
+        // point, so it is exactly 0 the instant the card becomes active and exactly 1
+        // when it starts handing off — never a raw section percentage that is already
+        // nonzero at activation. The last card has no handoff, so it runs to the end.
+        const ia0 = i === 0 ? this.FIRST_ACTIVATION_START : 0;
+        const ia1 = isLast ? 1 : this.CARD_HANDOFF_START;
+        let ip = i === active ? Math.min(1, Math.max(0, (p - ia0) / Math.max(0.0001, ia1 - ia0))) : 0;
+        if (reduced) ip = ip > 0.5 ? 1 : 0;
+        const travel = Math.max(0, h - 24 - this.ICON_SIZE);
+        icon.style.top = `${12 + ip * travel}px`;
+        // Always write the active card's icon so its final geometry lands even if the
+        // card is mid-collapse; skip only genuinely inert cards.
+        if (e > 0.015 || i === active) this.updateIcon(icon, ip);
+      }
+    });
+  }
+
+  startCardLoop() {
+    const tick = () => {
+      if (this._unmounted) return;
+      this.updateProjectSectionProgress();
+      this._cardRaf = requestAnimationFrame(tick);
+    };
+    this._cardRaf = requestAnimationFrame(tick);
+  }
+
+  TRANSITION_DURATION = 620;
+  TRANSITION_EASING = 'cubic-bezier(0.76, 0, 0.24, 1)';
+  INTERFACE_REVEAL_DURATION = 480;
+  INTERFACE_REVEAL_DELAY = 40;
+  HANDOFF_LEAD = 60;
+
+  state = {
+    menuOpen: false,
+    showreelPlaying: false,
+    rawScrollProgress: 0,
+    activeProjectIndex: 0,
+    isMobile: false,
+    view: 'home',
+    selectedProjectIndex: null,
+    transitionPhase: 'idle',
+    transitionDirection: 'forward',
+    homeScrollPosition: 0,
+    overlayVisible: false,
+    sourceRect: null,
+    destRect: null,
+    contentRevealed: false,
+    shellRevealed: false,
+    homeMediaHidden: false,
+    detailMediaHidden: false,
+    activeSectionId: 'challenge'
+  };
+
+  componentDidMount() {
+    this.updateViewport();
+    this._onResize = () => this.updateViewport();
+    window.addEventListener('resize', this._onResize);
+    this._onScroll = () => this.updateScrollProgress();
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    document.addEventListener('scroll', this._onScroll, { passive: true, capture: true });
+    this._pollId = window.setInterval(() => this.updateScrollProgress(), 120);
+    this.updateScrollProgress();
+    this._lastTitleIndex = this.state.activeProjectIndex;
+    this.syncTitleTrack(false);
+    this.startCardLoop();
+  }
+
+  componentDidUpdate() {
+    if (this._lastTitleIndex !== this.state.activeProjectIndex) {
+      this._lastTitleIndex = this.state.activeProjectIndex;
+      this.syncTitleTrack(true);
+    }
+  }
+
+  componentWillUnmount() {
+    this._unmounted = true;
+    if (this._cardRaf) cancelAnimationFrame(this._cardRaf);
+    window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('scroll', this._onScroll);
+    document.removeEventListener('scroll', this._onScroll, { capture: true });
+    if (this._pollId) window.clearInterval(this._pollId);
+    this.clearTransitionTimers();
+    this.disconnectSectionObserver();
+    document.body.style.overflow = '';
+  }
+
+  clearTransitionTimers() {
+    if (this._raf1) cancelAnimationFrame(this._raf1);
+    if (this._raf2) cancelAnimationFrame(this._raf2);
+    if (this._raf3) cancelAnimationFrame(this._raf3);
+    if (this._raf4) cancelAnimationFrame(this._raf4);
+    if (this._revealTimer) clearTimeout(this._revealTimer);
+    if (this._completeTimer) clearTimeout(this._completeTimer);
+    if (this._watchdogTimer) clearTimeout(this._watchdogTimer);
+  }
+
+  prefersReducedMotion() {
+    return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  // --- Active-section tracking: initialized only once the project shell is actually
+  // visible, so the observer's initial intersection state reflects real layout rather
+  // than a still-display:none container. ---
+  setupSectionObserver() {
+    this.disconnectSectionObserver();
+    if (this.state.view !== 'project') return;
+    const ids = ['challenge', 'strategy', 'identity', 'application', 'outcome'];
+    this._sectionObserver = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top));
+      if (visible[0]) this.setState({ activeSectionId: visible[0].target.id });
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+    ids.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) this._sectionObserver.observe(section);
+    });
+  }
+
+  disconnectSectionObserver() {
+    if (this._sectionObserver) {
+      this._sectionObserver.disconnect();
+      this._sectionObserver = null;
+    }
+  }
+
+  // The title track is driven imperatively, NOT through renderVals: renderVals re-runs on
+  // every 120ms scroll poll (the wipe recomputes continuously), and re-emitting the
+  // transform restarted its 360ms transition before it could finish, latching the
+  // composited value at a stale offset. Writing it only when the index actually changes
+  // means the transition starts exactly once per change and always runs to completion.
+  syncTitleTrack(animate) {
+    const el = this._titleTrackRef && this._titleTrackRef.current;
+    if (!el) return;
+    const slot = Math.round((this.state.isMobile ? 32 : 52) * 1.2);
+    const y = -this.state.activeProjectIndex * slot;
+    el.style.transition = (animate && !this.prefersReducedMotion())
+      ? 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1)'
+      : 'none';
+    el.style.transform = `translate3d(0, ${y}px, 0)`;
+  }
+
+  scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24);
+    window.scrollTo({ top: targetY, behavior: this.prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  // --- Shared-element transition: home featured-media -> project detail media ---
+
+  activateProject() {
+    if (this.state.transitionPhase !== 'idle' && this.state.transitionPhase !== 'complete') return;
+    this.clearTransitionTimers();
+    const trigger = document.getElementById('wf-media-trigger');
+    if (!trigger) return;
+    this._triggerEl = trigger;
+    const index = this.state.activeProjectIndex;
+    const rect = trigger.getBoundingClientRect();
+    const scrollY = window.scrollY;
+
+    if (this.prefersReducedMotion()) {
+      this.setState({
+        selectedProjectIndex: index,
+        homeScrollPosition: scrollY,
+        view: 'project',
+        contentRevealed: true,
+        shellRevealed: true,
+        homeMediaHidden: false,
+        detailMediaHidden: false,
+        transitionPhase: 'complete',
+        transitionDirection: 'forward'
+      }, () => {
+        window.scrollTo(0, 0);
+        this.setupSectionObserver();
+        this.focusDetailHeading();
+      });
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+    // Core navigation happens SYNCHRONOUSLY here — view swap, scroll reset, and the
+    // shell/rail reveal — with zero dependency on setState callbacks or rAF chains
+    // being serviced promptly. The overlay is purely cosmetic on top: if its frames
+    // are throttled, the project page still mounts and becomes visible on time.
+    this.setState({
+      selectedProjectIndex: index,
+      homeScrollPosition: scrollY,
+      sourceRect: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
+      destRect: null,
+      overlayVisible: true,
+      homeMediaHidden: true,
+      detailMediaHidden: true,
+      contentRevealed: true,
+      shellRevealed: true,
+      view: 'project',
+      transitionPhase: 'revealing',
+      transitionDirection: 'forward'
+    });
+    window.scrollTo(0, 0);
+
+    // Timers are the authority for completion — they no longer sit behind the
+    // measurement, so the handoff always lands on schedule.
+    this._revealTimer = setTimeout(() => {
+      if (!this._unmounted) this.setState({ detailMediaHidden: false });
+    }, Math.max(0, this.TRANSITION_DURATION - this.HANDOFF_LEAD));
+    this._completeTimer = setTimeout(() => {
+      if (!this._unmounted) this.completeTransition();
+    }, this.TRANSITION_DURATION);
+    this._watchdogTimer = setTimeout(() => {
+      if (!this._unmounted && this.state.transitionPhase !== 'idle' && this.state.transitionPhase !== 'complete') {
+        this.abortTransition();
+      }
+    }, this.TRANSITION_DURATION + 1200);
+
+    this._raf1 = requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      this._raf2 = requestAnimationFrame(() => this.measureDetailMediaAndAnimate(12));
+    });
+  }
+
+  // Retry across frames until the shell has laid out — mirrors measureTriggerAndAnimate.
+  // Failure here only means the overlay skips its glide; the page is already correct.
+  measureDetailMediaAndAnimate(attemptsLeft) {
+    if (this._unmounted || this.state.view !== 'project') return;
+    window.scrollTo(0, 0);
+    const media = document.getElementById('wf-detail-media');
+    const dRect = media ? media.getBoundingClientRect() : null;
+    if (media && dRect.width && dRect.height) {
+      this.setState({ destRect: { top: dRect.top, left: dRect.left, width: dRect.width, height: dRect.height } });
+      return;
+    }
+    if (attemptsLeft > 0) {
+      this._raf3 = requestAnimationFrame(() => this.measureDetailMediaAndAnimate(attemptsLeft - 1));
+    }
+  }
+
+  completeTransition() {
+    if (this._watchdogTimer) clearTimeout(this._watchdogTimer);
+    this.setState({ overlayVisible: false, transitionPhase: 'complete', detailMediaHidden: false });
+    document.body.style.overflow = '';
+    this.setupSectionObserver();
+    this.focusDetailHeading();
+  }
+
+  abortTransition() {
+    this.clearTransitionTimers();
+    this.setState({
+      overlayVisible: false, transitionPhase: 'complete', view: 'project',
+      contentRevealed: true, shellRevealed: true, detailMediaHidden: false, homeMediaHidden: false,
+      sourceRect: null, destRect: null
+    });
+    document.body.style.overflow = '';
+    this.setupSectionObserver();
+    this.focusDetailHeading();
+  }
+
+  focusDetailHeading() {
+    // preventScroll: the heading lives in the rail, at the top of the layout — but a
+    // plain .focus() call can still nudge scroll, undoing the just-landed scroll-zero state.
+    const heading = document.getElementById('wf-detail-heading');
+    if (heading) heading.focus({ preventScroll: true });
+  }
+
+  goBack() {
+    if (this.state.transitionPhase !== 'idle' && this.state.transitionPhase !== 'complete') return;
+    this.clearTransitionTimers();
+    this.disconnectSectionObserver();
+
+    const restoreY = this.state.homeScrollPosition;
+    const restoreIndex = this.state.selectedProjectIndex;
+
+    if (this.prefersReducedMotion()) {
+      document.body.style.overflow = 'hidden';
+      this.setState({
+        view: 'home',
+        activeProjectIndex: restoreIndex != null ? restoreIndex : this.state.activeProjectIndex,
+        transitionDirection: 'backward',
+        transitionPhase: 'idle',
+        overlayVisible: false, sourceRect: null, destRect: null,
+        homeMediaHidden: false, detailMediaHidden: false, shellRevealed: false, contentRevealed: false
+      });
+      window.scrollTo(0, restoreY);
+      document.body.style.overflow = '';
+      requestAnimationFrame(() => {
+        window.scrollTo(0, restoreY);
+        this.refocusTrigger();
+      });
+      return;
+    }
+
+    // Reverse starting rectangle: the project media exactly as it currently sits in the
+    // shell. Measured (and the overlay painted from it) BEFORE the project view is
+    // touched, so the overlay never has to appear on top of a page that's already gone.
+    const media = document.getElementById('wf-detail-media');
+    const rect = media ? media.getBoundingClientRect() : null;
+    if (!rect || !rect.width || !rect.height) {
+      this.finishReturnAnimationless(restoreY, restoreIndex);
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+    // Core navigation is synchronous — view swap, scroll restore, project media hidden,
+    // rail faded — so Back never depends on rAF callbacks landing on time. The overlay
+    // glide is cosmetic and layered on top.
+    this.setState({
+      transitionDirection: 'backward',
+      transitionPhase: 'return-animating',
+      sourceRect: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
+      destRect: null,
+      overlayVisible: true,
+      detailMediaHidden: true,
+      homeMediaHidden: true,
+      shellRevealed: false,
+      contentRevealed: false,
+      view: 'home',
+      activeProjectIndex: restoreIndex != null ? restoreIndex : this.state.activeProjectIndex
+    });
+    window.scrollTo(0, restoreY);
+
+    // Completion timers are scheduled up front, never behind the measurement, so the
+    // scroll lock and overlay always clear on schedule.
+    this._revealTimer = setTimeout(() => {
+      if (!this._unmounted) this.setState({ homeMediaHidden: false });
+    }, Math.max(0, this.TRANSITION_DURATION - this.HANDOFF_LEAD));
+    this._completeTimer = setTimeout(() => {
+      if (!this._unmounted) this.completeReturn(restoreY);
+    }, this.TRANSITION_DURATION);
+    this._watchdogTimer = setTimeout(() => {
+      if (!this._unmounted && this.state.transitionPhase !== 'idle') this.finishReturnAnimationless(restoreY, restoreIndex);
+    }, this.TRANSITION_DURATION + 1200);
+
+    this._raf1 = requestAnimationFrame(() => {
+      window.scrollTo(0, restoreY);
+      this._raf2 = requestAnimationFrame(() => this.measureTriggerAndAnimate(restoreY, 12));
+    });
+  }
+
+  measureTriggerAndAnimate(restoreY, attemptsLeft) {
+    if (this._unmounted || this.state.view !== 'home') return;
+    window.scrollTo(0, restoreY);
+    // Always remeasure fresh here — resize, zoom, or a breakpoint change since the
+    // forward transition means the original sourceRect can no longer be trusted.
+    const trigger = document.getElementById('wf-media-trigger');
+    const dRect = trigger ? trigger.getBoundingClientRect() : null;
+    if (trigger && dRect.width && dRect.height) {
+      this._triggerEl = trigger;
+      this.setState({ destRect: { top: dRect.top, left: dRect.left, width: dRect.width, height: dRect.height } });
+      return;
+    }
+    if (attemptsLeft > 0) {
+      this._raf3 = requestAnimationFrame(() => this.measureTriggerAndAnimate(restoreY, attemptsLeft - 1));
+    }
+  }
+
+  // Reliable fallback for reduced motion, failed measurement, or any interruption.
+  // Always leaves exactly the homepage visible with its real media shown — never both
+  // media elements hidden, never a stuck overlay or scroll lock.
+  finishReturnAnimationless(restoreY, restoreIndex) {
+    this.clearTransitionTimers();
+    document.body.style.overflow = 'hidden';
+    this.setState({
+      view: 'home',
+      activeProjectIndex: restoreIndex != null ? restoreIndex : this.state.activeProjectIndex,
+      overlayVisible: false, transitionPhase: 'idle', sourceRect: null, destRect: null,
+      homeMediaHidden: false, detailMediaHidden: false, shellRevealed: false, contentRevealed: false
+    });
+    window.scrollTo(0, restoreY);
+    document.body.style.overflow = '';
+    requestAnimationFrame(() => {
+      window.scrollTo(0, restoreY);
+      this.refocusTrigger();
+    });
+  }
+
+  completeReturn(restoreY) {
+    if (this._watchdogTimer) clearTimeout(this._watchdogTimer);
+    this.setState({ overlayVisible: false, transitionPhase: 'idle', sourceRect: null, destRect: null, homeMediaHidden: false });
+    document.body.style.overflow = '';
+    if (typeof restoreY === 'number') window.scrollTo(0, restoreY);
+    this.refocusTrigger();
+  }
+
+  // The trigger renders with disabled={{ transitioning }}, so focusing it in the same
+  // tick as the setState that clears the phase is a silent no-op (focus on a disabled
+  // button does nothing). Wait for the commit, then focus the live element.
+  refocusTrigger() {
+    requestAnimationFrame(() => {
+      if (this._unmounted) return;
+      const trigger = document.getElementById('wf-media-trigger') || this._triggerEl;
+      if (trigger && !trigger.disabled) trigger.focus({ preventScroll: true });
+    });
+  }
+
+
+
+  updateScrollProgress() {
+    const el = document.getElementById('wf-scroll-section');
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    const scrolled = -rect.top;
+    const progress = Math.min(1, Math.max(0, total > 0 ? scrolled / total : 0));
+    // Per-project dwell weights: Alpha gets 10% more scroll than the others. The section
+    // height is scaled by the same total, so only Alpha lingers — every other segment
+    // keeps its original pace, and the 0..3 progress range is unchanged.
+    const w = this.PROJECT_DWELL;
+    const sum = w.reduce((a, b) => a + b, 0);
+    let u = progress * sum;
+    let continuous = 0;
+    for (let i = 0; i < w.length; i++) {
+      if (u <= w[i] || i === w.length - 1) { continuous = i + Math.min(1, u / w[i]); break; }
+      u -= w[i];
+    }
+    continuous = Math.min(3, Math.max(0, continuous));
+    const nextIndex = Math.min(3, Math.max(0, Math.floor(continuous + 0.5)));
+    const updates = {};
+    if (Math.abs(continuous - this.state.rawScrollProgress) > 0.002) updates.rawScrollProgress = continuous;
+    if (nextIndex !== this.state.activeProjectIndex) updates.activeProjectIndex = nextIndex;
+    if (Object.keys(updates).length) this.setState(updates);
+  }
+
+  updateViewport() {
+    const isMobile = window.innerWidth < 800;
+    if (isMobile !== this.state.isMobile) this.setState({ isMobile });
+  }
+
+
+
+  renderVals() {
+    const isMobile = this.state.isMobile;
+    const menuOpen = this.state.menuOpen;
+
+    const sectionsFor = (name) => ([
+      {
+        id: 'challenge', title: 'Challenge', isTextMedia: true, isFullMedia: false, isTwoUp: false, isQuote: false, isMetrics: false,
+        body: `Placeholder framing of the problem ${name} needed to solve, and why the existing approach no longer fit.`
+      },
+      {
+        id: 'strategy', title: 'Strategy', isTextMedia: false, isFullMedia: false, isTwoUp: false, isQuote: true, isMetrics: false,
+        quote: 'Illuminating the power of a clearer, more confident story.',
+        body: `Placeholder outline of the positioning and strategic bets that shaped the direction for ${name}.`
+      },
+      {
+        id: 'identity', title: 'Identity', isTextMedia: false, isFullMedia: true, isTwoUp: false, isQuote: false, isMetrics: false,
+        body: `Placeholder description of the visual identity system built for ${name} — mark, type, color, and motion.`
+      },
+      {
+        id: 'application', title: 'Final Design', isTextMedia: false, isFullMedia: false, isTwoUp: true, isQuote: false, isMetrics: false,
+        body: `Placeholder overview of how the ${name} system was applied across products, packaging, and campaign touchpoints.`
+      },
+      {
+        id: 'outcome', title: 'Outcome', isTextMedia: false, isFullMedia: false, isTwoUp: false, isQuote: false, isMetrics: true,
+        body: `Placeholder summary of the results and reception following the ${name} launch.`,
+        metrics: [{ value: '+42%', label: 'Brand recall' }, { value: '5', label: 'Markets launched' }, { value: '12wk', label: 'Delivery time' }]
+      }
+    ]);
+
+    const projectData = [
+      { name: 'Project Alpha', tag: 'Tech, 2026', image: 'uploads/Group%2087.png', category: 'Tech', year: '2026', subtitle: 'A new era of personal computing.', desc: 'A wireframe placeholder describing a global brand refresh across markets, focused on a unified visual system and flexible typeface.', introHeading: 'Illuminating the power of clarity.', intro: 'Placeholder introduction expanding on the brief for Project Alpha: the challenge, the audience, and what the new identity needed to achieve.', sections: sectionsFor('Project Alpha') },
+      { name: 'Project Beta', tag: 'Retail, 2025', category: 'Retail', year: '2025', subtitle: 'Retail identity, modernized.', desc: 'Placeholder case study copy about a modernized identity for a large-scale retail platform, spanning packaging, digital, and in-store touchpoints.', introHeading: 'Retail, reintroduced.', intro: 'Placeholder introduction expanding on the brief for Project Beta: the challenge, the audience, and what the new identity needed to achieve.', sections: sectionsFor('Project Beta') },
+      { name: 'Project Gamma', tag: 'Travel, 2025', category: 'Travel', year: '2025', subtitle: 'Community first, always.', desc: 'Placeholder description of a brand refocus around community and trust for a long-running travel platform.', introHeading: 'Community, at the center.', intro: 'Placeholder introduction expanding on the brief for Project Gamma: the challenge, the audience, and what the new identity needed to achieve.', sections: sectionsFor('Project Gamma') },
+      { name: 'Project Delta', tag: 'Wearables, 2024', category: 'Wearables', year: '2024', subtitle: 'Built for a younger, more active audience.', desc: 'Placeholder narrative for a connected device brand aimed at a younger, more active audience.', introHeading: 'Made to move.', intro: 'Placeholder introduction expanding on the brief for Project Delta: the challenge, the audience, and what the new identity needed to achieve.', sections: sectionsFor('Project Delta') }
+    ];
+
+    const rawScrollProgress = Math.min(3, Math.max(0, this.state.rawScrollProgress));
+    const activeProjectIndex = Math.min(3, Math.max(0, this.state.activeProjectIndex));
+    const active = projectData[activeProjectIndex];
+    const h2SizeVal = isMobile ? 32 : 52;
+    const titleSlotHeightPx = Math.round(h2SizeVal * 1.2);
+    const imageSlotHeightPx = window.innerHeight;
+
+    // --- Right-side media: scroll-controlled stationary wipe (desktop model).
+    // Geometry is expressed in PERCENTAGES of the clipping media button and applied with
+    // clip-path, so it is correct at every breakpoint with no measurement: both layers are
+    // pinned to the button (inset: 0), which makes the compositions inherently stationary
+    // — only the clip boundary travels. This replaces a px model based on window height,
+    // which overflowed the much shorter media box in the mobile column layout.
+    const wipe = (() => {
+      const base = Math.min(projectData.length - 1, Math.floor(rawScrollProgress));
+      const local = Math.max(0, Math.min(1, rawScrollProgress - base));
+      const boundaryPct = (1 - local) * 100;
+      const half = 6;
+      const nextIdx = Math.min(projectData.length - 1, base + 1);
+      const placeholder = 'background: repeating-linear-gradient(135deg, #2a2a2a, #2a2a2a 14px, #1a1a1a 14px, #1a1a1a 28px);';
+      // Image-backed projects get NO fill on the layer, so nothing renders beyond the
+      // artwork itself — the section background shows through instead.
+      const surfaceFor = (proj) => proj.image ? '' : placeholder;
+      // A real <img> with a LITERAL src (never a {{ }} hole, which the placeholder pass
+      // would request verbatim as a URL): its intrinsic 5130×3765 ratio means the element
+      // box always equals the artwork box, so the caps can only bound it and the 6px
+      // radius clips real pixels — no crop, no letterbox, at any size.
+      const artFor = (proj) => proj.image
+        ? 'max-width: 78%; max-height: 84%; object-fit: contain; border-radius: 6px; display: block;'
+        : 'display: none;';
+      const clip = (proj, inset, radius) => `position: absolute; inset: 0; clip-path: inset(${inset} round ${radius}); display: flex; align-items: center; justify-content: center; ${surfaceFor(proj)}`;
+      const labelFor = (proj) => proj.image ? 'display: none;' : "font-family: 'Courier New', monospace; font-size: 13px; color: #666; letter-spacing: 0.06em;";
+      return {
+        outgoingName: projectData[base].name,
+        incomingName: projectData[nextIdx].name,
+        outgoingLabelStyle: labelFor(projectData[base]),
+        incomingLabelStyle: labelFor(projectData[nextIdx]),
+        outgoingArtStyle: artFor(projectData[base]),
+        incomingArtStyle: artFor(projectData[nextIdx]),
+        outgoingClipStyle: clip(projectData[base], `0 0 calc(${(100 - boundaryPct).toFixed(3)}% + ${half}px) 0`, '0 0 6px 6px'),
+        incomingClipStyle: clip(projectData[nextIdx], `calc(${boundaryPct.toFixed(3)}% + ${half}px) 0 0 0`, '6px 6px 0 0')
+      };
+    })();
+    const reducedMotion = this.prefersReducedMotion();
+    const view = this.state.view;
+    const phase = this.state.transitionPhase;
+    const transitionDirection = this.state.transitionDirection || 'forward';
+    const transitioning = phase !== 'idle' && phase !== 'complete';
+    const isReturning = phase.indexOf('return') === 0 && phase !== 'return-complete';
+    const selectedProject = projectData[this.state.selectedProjectIndex != null ? this.state.selectedProjectIndex : 0];
+
+    // --- Project detail shell layout: persistent left rail (desktop only) + right column.
+    // display is intentionally NOT set here — it's owned solely by projectDisplay below,
+    // so the two never fight over the same CSS property in the concatenated inline style.
+    const shellOpacity = this.state.shellRevealed ? 1 : 0;
+    const shellTransitionCss = `opacity ${this.INTERFACE_REVEAL_DURATION}ms ease ${this.INTERFACE_REVEAL_DELAY}ms`;
+    const projectShellStyle = (isMobile
+      ? 'min-height: 100vh; background: #080808; color: #f4f4f4;'
+      : 'grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; background: #080808; color: #f4f4f4;')
+      + ` opacity: ${shellOpacity}; transition: ${shellTransitionCss};`;
+    const homeMediaVisibility = this.state.homeMediaHidden ? 'hidden' : 'visible';
+    const detailMediaVisibility = this.state.detailMediaHidden ? 'hidden' : 'visible';
+    const railStyle = isMobile
+      ? 'position: static; padding: 16px 20px 24px; background: #080808; border-bottom: 1px solid rgba(255,255,255,0.14);'
+      : 'position: sticky; top: 0; height: 100vh; align-self: start; display: flex; flex-direction: column; padding: 14px 16px 32px; overflow: hidden; background: #080808;';
+    const mainStyle = isMobile ? 'min-width: 0; padding: 24px 20px 60px;' : 'min-width: 0; padding: 14px 14px 80px 16px;';
+    const mediaStyle = `position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 4px; background: repeating-linear-gradient(135deg, #2a2a2a, #2a2a2a 14px, #1a1a1a 14px, #1a1a1a 28px); display: flex; align-items: center; justify-content: center; visibility: ${detailMediaVisibility};`;
+    const introStyle = isMobile
+      ? 'padding: 20px 0 32px; border-top: 1px solid rgba(255,255,255,0.18); border-bottom: 1px solid rgba(255,255,255,0.18); margin-top: 20px; display: flex; flex-direction: column; gap: 16px;'
+      : 'display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.4fr); gap: clamp(40px, 6vw, 100px); padding: 20px 24px 56px; border-top: 1px solid rgba(255,255,255,0.18); border-bottom: 1px solid rgba(255,255,255,0.18); margin-top: 20px;';
+    const metricsGap = isMobile ? '28px' : '40px';
+    const sectionBasePadding = isMobile ? '40px 0' : '56px 0';
+
+    const activeSectionId = this.state.activeSectionId;
+    // Card styles are deliberately STATIC (they never reference the active section), so
+    // React never rewrites them and the rAF loop's imperative height/size/colour writes
+    // are never clobbered mid-scroll. Active appearance is applied only in that loop.
+    const sectionNavItems = selectedProject.sections.map((sec, i) => {
+      const c = this.cardColors(i, selectedProject.sections.length);
+      return {
+        id: sec.id,
+        title: sec.title,
+        ariaCurrent: sec.id === activeSectionId ? 'true' : 'false',
+        onClick: () => this.scrollToSection(sec.id),
+        cardStyle: `position: relative; display: block; width: 100%; box-sizing: border-box; height: ${this.CARD_COMPACT_H}px; border: none; border-radius: ${this.CARD_RADIUS_MIN}px; cursor: pointer; font-family: Helvetica, Arial, sans-serif; text-align: left; overflow: hidden; padding: 0; background: ${c.inactiveBg}; color: ${c.inactiveText};`,
+        labelStyle: `position: absolute; left: ${this.CARD_LABEL_LEFT_MIN}px; right: 50px; top: ${this.CARD_LABEL_TOP_MIN}px; bottom: auto; font-family: Helvetica, Arial, sans-serif; font-size: ${this.CARD_LABEL_MIN}px; font-weight: 500; line-height: 0.99; letter-spacing: ${this.CARD_TRACK_MIN}em; text-wrap: pretty;`,
+        iconStyle: `position: absolute; right: 10px; top: 12px; width: ${this.ICON_SIZE}px; height: ${this.ICON_SIZE}px; opacity: 0; pointer-events: none;`
+      };
+    });
+
+    const selectedProjectSections = selectedProject.sections.map((sec) => ({
+      ...sec,
+      sectionStyle: `padding: ${sectionBasePadding}; border-top: 1px solid rgba(255,255,255,0.12); scroll-margin-top: 24px; min-height: 380px;`,
+      textMediaColumns: isMobile ? '1fr' : 'minmax(0,1fr) minmax(220px, 320px)',
+      twoUpColumns: isMobile ? '1fr' : '1fr 1fr'
+    }));
+
+    let overlayStyle = '';
+    if (this.state.overlayVisible && this.state.sourceRect) {
+      const s = this.state.sourceRect;
+      const d = this.state.destRect;
+      // Forward: homepage media (radius 0) -> project media (radius 4). Backward: the reverse.
+      const startRadius = transitionDirection === 'forward' ? 0 : 4;
+      const endRadius = transitionDirection === 'forward' ? 4 : 0;
+      const isAnimatingPhase = phase === 'revealing' || phase === 'return-animating';
+      const useTarget = !!d && (isAnimatingPhase || phase === 'complete');
+      const box = useTarget ? d : s;
+      const radius = useTarget ? endRadius : startRadius;
+      // Animating real top/left/width/height (rather than a non-uniform CSS scale) so the
+      // inner visual is never stretched — only the outer box's real dimensions change.
+      const dur = this.TRANSITION_DURATION;
+      const ease = this.TRANSITION_EASING;
+      const transition = isAnimatingPhase
+        ? `top ${dur}ms ${ease}, left ${dur}ms ${ease}, width ${dur}ms ${ease}, height ${dur}ms ${ease}, border-radius ${dur}ms ${ease}`
+        : 'none';
+      // z-index 15: above ordinary page media (0), below the persistent homepage header
+      // (20) and menu overlay (30) — so the media visually passes BEHIND the header
+      // rather than over it, without needing to clamp its geometry.
+      overlayStyle = `position: fixed; top: ${box.top}px; left: ${box.left}px; width: ${box.width}px; height: ${box.height}px; border-radius: ${radius}px; transition: ${transition}; pointer-events: none; z-index: 15; overflow: hidden; background: #1a1a1a;`;
+    }
+
+    const gridItems = [
+      { name: 'Project Alpha', subtitle: 'Global brand system', tag: '2026, TECH' },
+      { name: 'Project Beta', subtitle: 'Retail identity refresh', tag: '2025, RETAIL' },
+      { name: 'Project Gamma', subtitle: 'Community-first repositioning', tag: '2025, TRAVEL' },
+      { name: 'Project Delta', subtitle: 'Youth wearable brand', tag: '2024, WEARABLES' }
+    ];
+
+    return {
+      navItems: ['Work', 'About', 'Services', 'Latest', 'Careers', 'Contact'],
+      channels: ['Instagram', 'Newsletter', 'Podcast', 'Blog'],
+      menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      menuOverlayStyle: `position:fixed; inset:0; z-index:30; background:#fff; padding:${isMobile ? '90px 28px 40px' : '90px 80px 60px'}; display:${menuOpen ? 'flex' : 'none'}; flex-direction:column; overflow:auto;`,
+      menuClosePos: isMobile ? '24px' : '48px',
+      showreelPlaying: this.state.showreelPlaying,
+      showreelStopped: !this.state.showreelPlaying,
+      toggleShowreel: () => this.setState({ showreelPlaying: !this.state.showreelPlaying }),
+      activeProjectName: active.name,
+      activeProjectDesc: active.desc,
+      activeProjectTag: active.tag,
+      projectList: projectData,
+      titleSlotHeightPx,
+      imageSlotHeightPx,
+      titleTrackRef: this._titleTrackRef,
+      wipeOutgoingName: wipe.outgoingName,
+      wipeIncomingName: wipe.incomingName,
+      wipeOutgoingClipStyle: wipe.outgoingClipStyle,
+      wipeIncomingClipStyle: wipe.incomingClipStyle,
+
+      featuredSectionGap: isMobile ? '48px' : '96px',
+      // 100vh viewport + one vh per weighted transition, so Alpha's extra dwell is real
+      // scroll distance rather than a slower mapping over the same track.
+      featuredSectionHeight: `${Math.round((1 + this.PROJECT_DWELL.reduce((a, b) => a + b, 0)) * 100)}vh`,
+      wipeOutgoingLabelStyle: wipe.outgoingLabelStyle,
+      wipeIncomingLabelStyle: wipe.incomingLabelStyle,
+      wipeOutgoingArtStyle: wipe.outgoingArtStyle,
+      wipeIncomingArtStyle: wipe.incomingArtStyle,
+
+      activeCounter: `0${activeProjectIndex + 1} / 04`,
+      mediaTriggerLabel: `View project ${active.name}`,
+      onMediaTriggerClick: () => this.activateProject(),
+      transitioning,
+      homeDisplay: view === 'home' ? 'block' : 'none',
+      projectDisplay: view !== 'project' ? 'none' : (isMobile ? 'block' : 'grid'),
+      onBackClick: () => this.goBack(),
+      selectedProjectName: selectedProject.name,
+      selectedProjectCategory: selectedProject.category,
+      selectedProjectYear: selectedProject.year,
+      selectedProjectSubtitle: selectedProject.subtitle,
+      selectedProjectIntroHeading: selectedProject.introHeading,
+      selectedProjectIntro: selectedProject.intro,
+      selectedProjectSections,
+      projectShellStyle,
+      railStyle,
+      mainStyle,
+      mediaStyle,
+      introStyle,
+      metricsGap,
+      sectionNavItems,
+      sectionNavRef: this._sectionNavRef,
+      sectionNavStyle: `display: flex; flex-direction: column; gap: ${this.CARD_GAP}px;`,
+      railOpacity: isReturning ? 0 : (this.state.contentRevealed ? 1 : 0),
+      railTransform: isReturning ? 'translateY(8px)' : (this.state.contentRevealed ? 'translateY(0)' : 'translateY(8px)'),
+      railTransitionCss: isReturning
+        ? 'opacity 180ms ease, transform 180ms ease'
+        : `opacity ${this.INTERFACE_REVEAL_DURATION}ms ease ${this.INTERFACE_REVEAL_DELAY}ms, transform ${this.INTERFACE_REVEAL_DURATION}ms ease ${this.INTERFACE_REVEAL_DELAY}ms`,
+      homeMediaVisibility,
+      overlayVisible: this.state.overlayVisible,
+      overlayStyle,
+      gridItems,
+      headerPadding: isMobile ? '16px 20px' : '20px 40px',
+      sectionPadding: isMobile ? '40px 20px' : '72px 40px',
+      h1Size: isMobile ? '44px' : '96px',
+      h2Size: isMobile ? '32px' : '52px',
+      featuredDirection: isMobile ? 'column' : 'row',
+      leftColWidth: isMobile ? '100%' : '440px',
+      gridColumns: isMobile ? '1fr' : 'repeat(4, 1fr)',
+      footerDirection: isMobile ? 'column' : 'row'
+    };
+  }
+}
+</script>
+</body>
+</html>
