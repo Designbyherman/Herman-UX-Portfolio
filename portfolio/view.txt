@@ -138,7 +138,20 @@
 /* Referenced only through aria-describedby (display:none text still describes). A
    class, not the hidden attribute: the template runtime drops an empty "hidden". */
 #wf-home .wf-hero-help {display:none}
-#wf-home .wf-hero[data-letter-help] #wf-hero-select-help,
+#wf-home .wf-hero[data-letter-help] #wf-hero-select-help {
+  display:block;
+  position:absolute;
+  z-index:2;
+  inset-block-start:100%;
+  inset-inline-start:0;
+  inline-size:max-content;
+  max-inline-size:min(58ch, 100%);
+  padding:.5em .75em;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:.875rem;
+  line-height:1.5;
+}
 #wf-home .wf-gt:has(#wf-gt-grid:focus, #wf-gt-preview :focus) #wf-gt-help {
   display:block; max-width:58ch; margin:16px 0 0;
   color:var(--ink); font-size:.875rem; line-height:1.5;
@@ -330,7 +343,8 @@
   line-height:1.2;
 }
 #wf-home .wf-hero-headline[data-hero-layout="inset"] .wf-hero-sentence {margin-left:var(--hero-sentence-inset, 0px)}
-#wf-home .wf-hero-sentence-text {white-space:nowrap}
+#wf-home .wf-hero-sentence-text {white-space:normal; overflow-wrap:anywhere}
+#wf-home .wf-hero-headline[data-hero-layout="inset"] .wf-hero-sentence-text {white-space:nowrap}
 #wf-home .wf-work-caption h2, #wf-home .dialog-top h2 {font-family:var(--font-heading),Inter,sans-serif;letter-spacing:-.045em;line-height:1.15}
 #wf-home .wf-work-section {padding-block:clamp(12px,1.25vw,24px) clamp(54px,6vw,105px)}
 #wf-home .wf-work-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
@@ -356,7 +370,6 @@
   border:1px solid var(--rule);
 }
 #wf-home .wf-work-composition {position:absolute;inset:0;transition:transform 220ms ease}
-#wf-home .wf-work-card:hover .wf-work-composition, #wf-home .wf-work-card:focus-within .wf-work-composition {transform:scale(1.023)}
 #wf-home .acc-phones {
   position:absolute;
   top:50%;left:50%;
@@ -413,13 +426,10 @@
 }
 #wf-home .wf-work-arrow {border-color:transparent;background:var(--paper)}
 #wf-home .wf-work-card {--work-arrow-active:0}
-#wf-home .wf-work-card:has(.wf-work-hit:focus-visible) {--work-arrow-active:1}
-@media (hover:hover) and (pointer:fine) {
-  #wf-home .wf-work-card:hover {--work-arrow-active:1}
-  /* Keep the arrow response with the most recent input when focus and hover differ. */
-  #wf-home .wf-work-grid[data-work-pointer]:has(.wf-work-card:hover) .wf-work-card:not(:hover),
-  #wf-home .wf-work-grid:not([data-work-pointer]):has(.wf-work-hit:focus-visible)
-    .wf-work-card:not(:has(.wf-work-hit:focus-visible)) {--work-arrow-active:0}
+@media (any-hover:hover) and (any-pointer:fine) {
+  #wf-home .wf-work-grid[data-work-pointer] .wf-work-card:hover {--work-arrow-active:1}
+  #wf-home .wf-work-grid[data-work-pointer] .wf-work-card:hover .wf-work-composition {transform:scale(1.023)}
+  #wf-home .wf-work-grid[data-work-pointer] .wf-work-card:hover .wf-work-arrow {background:var(--ink);color:var(--paper);border-color:transparent}
 }
 #wf-home .wf-work-arrow svg {
   width:42%;
@@ -463,7 +473,6 @@
   #wf-home .wf-work-card[data-work-cursor-active],
   #wf-home .wf-work-card[data-work-cursor-active] .wf-work-hit {cursor:none}
 }
-#wf-home .wf-work-card:hover .wf-work-arrow, #wf-home .wf-work-card:focus-within .wf-work-arrow {background:var(--ink);color:var(--paper);border-color:transparent}
 #wf-home .wf-work-hit {
   position:absolute;
   z-index:2;
@@ -472,6 +481,8 @@
   border:0;
   border-radius:inherit;
 }
+#wf-home .wf-work-hit:focus-visible {outline:2px solid var(--ink); outline-offset:2px}
+
   #wf-site-header .wf-editorial-name { font: inherit; color: var(--ink); font-weight: 650; }
   #wf-home .wf-work-inner { width: 100%; max-width: none; margin: 0; }
   /* Selected option C: one centered hero column. On wide screens the matrix is
@@ -508,7 +519,6 @@
     /* Top margin clears the frame's lower edge and handles (.17em of Designing below its box, plus room). */
     #wf-home .wf-hero-and {display:block; margin-left:var(--hero-and-shift, -.03em); margin-top:calc(var(--hero-display) * .17 + 9px)}
     #wf-home .wf-hero-headline[data-hero-layout] .wf-hero-sentence {margin-left:var(--hero-sentence-left, 0px)}
-    #wf-home .wf-hero-sentence-text {white-space:normal}
     /* Two phrase lines: "so the next step" / "makes sense." (each wraps only if it cannot fit). */
     #wf-home .wf-hero-sentence-group {display:block}
   }
@@ -5368,6 +5378,7 @@ class Component extends DCLogic {
     let lastPoint = null;
 
     const hide = () => {
+      grid.removeAttribute('data-work-pointer');
       if (activeCard) activeCard.removeAttribute('data-work-cursor-active');
       activeCard = null;
       lastPoint = null;
@@ -5403,13 +5414,12 @@ class Component extends DCLogic {
     };
     const followMouse = event => {
       if (event.pointerType !== 'mouse') {
+        grid.removeAttribute('data-work-pointer');
         hide();
         return;
       }
-      if (grid.contains(event.target) && !grid.hasAttribute('data-work-pointer')) {
-        grid.setAttribute('data-work-pointer', '');
-      }
       place(event.clientX, event.clientY, event.target);
+      if (activeCard) grid.setAttribute('data-work-pointer', '');
     };
     const checkPosition = () => {
       if (!lastPoint) return;
@@ -5423,7 +5433,11 @@ class Component extends DCLogic {
         hide();
       }
     }, options);
-    document.addEventListener('pointerover', followMouse, options);
+    // Scrolling or replacing the view can send pointerover under a stationary mouse.
+    // Wait for movement before showing the card hover treatment.
+    document.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse') hide();
+    }, options);
     document.addEventListener('pointermove', followMouse, options);
     document.addEventListener('pointerout', event => {
       if (!event.relatedTarget) hide();
@@ -5984,9 +5998,9 @@ class Component extends DCLogic {
       const align = () => target.scrollIntoView({ behavior: 'instant', block: 'start' });
       align();
       if (restore) this.alignAfterMediaLoads(target, align);
-      const heading = target.querySelector('h1, h2') || target;
-      heading.setAttribute('tabindex', '-1');
-      heading.focus({ preventScroll: true });
+      const focusTarget = sectionId === 'wf-home-selected-work' ? target : target.querySelector('h1, h2') || target;
+      focusTarget.setAttribute('tabindex', '-1');
+      focusTarget.focus({ preventScroll: true });
     });
   }
 
@@ -6274,8 +6288,12 @@ class Component extends DCLogic {
     // Option C ends the wide-desktop sentence at the centered matrix's right edge.
     // Tablet retains the existing fit-based left/inset choice; phone keeps two lines.
     const available = Math.min(matrix.getBoundingClientRect().right, h1.getBoundingClientRect().right) - left;
+    // Measure the full line even when the current layout wraps for reflow.
+    const previousWrap = text.style.whiteSpace;
+    text.style.whiteSpace = 'nowrap';
     const textWidth = text.getBoundingClientRect().width;
-    const centeredDesktop = !stacked && window.matchMedia('(min-width: 1100px)').matches;
+    text.style.whiteSpace = previousWrap;
+    const centeredDesktop = window.matchMedia('(min-width: 1024px)').matches;
     const sentenceInset = stacked ? -sInk : centeredDesktop ? available - textWidth : andInk - sInk;
     const fits = !stacked && textWidth <= available && sentenceInset + textWidth <= available + 0.01;
     const next = {
@@ -6316,7 +6334,10 @@ class Component extends DCLogic {
     s.onPointerCancel = (e) => this.heroSelPointerEnd(e, false);
     s.onDblClick = () => { this.heroSelCancelGesture(); this.heroSelSet(0, last, true, 0, last); };
     s.onKeyDown = (e) => this.heroSelKeyDown(e);
-    s.onFocus = () => word.closest('.wf-hero')?.setAttribute('data-letter-help', '');
+    s.onFocus = () => {
+      if (!s.gesture && word.matches(':focus-visible')) this.heroSelShowHelp(true);
+    };
+    s.onBlur = () => this.heroSelShowHelp(false);
     // Capture phase, never prevented: the clicked element keeps its normal behaviour.
     s.onDocClick = (e) => { if (!s.word.contains(e.target) && !this.heroSelIsWhole()) this.heroSelSet(0, last, false, 0, last); };
     s.onWindowBlur = () => this.heroSelCancelGesture();
@@ -6332,6 +6353,7 @@ class Component extends DCLogic {
     word.addEventListener('dblclick', s.onDblClick);
     word.addEventListener('keydown', s.onKeyDown);
     word.addEventListener('focus', s.onFocus);
+    word.addEventListener('blur', s.onBlur);
     document.addEventListener('click', s.onDocClick, true);
     window.addEventListener('blur', s.onWindowBlur);
     // A button keeps "Designing" in the h1's name (name from content); the frame and
@@ -6359,7 +6381,8 @@ class Component extends DCLogic {
     s.word.removeEventListener('dblclick', s.onDblClick);
     s.word.removeEventListener('keydown', s.onKeyDown);
     s.word.removeEventListener('focus', s.onFocus);
-    s.word.closest('.wf-hero')?.removeAttribute('data-letter-help');
+    s.word.removeEventListener('blur', s.onBlur);
+    this.heroSelShowHelp(false);
     document.removeEventListener('click', s.onDocClick, true);
     window.removeEventListener('blur', s.onWindowBlur);
     ['tabindex', 'role', 'aria-roledescription', 'aria-describedby', 'data-interactive', 'data-adjusting', 'data-sel-start', 'data-sel-end']
@@ -6484,9 +6507,14 @@ class Component extends DCLogic {
     return best;
   }
 
+  heroSelShowHelp(visible) {
+    this._heroSel?.word.closest('.wf-hero')?.toggleAttribute('data-letter-help', visible);
+  }
+
   heroSelPointerDown(e) {
     const s = this._heroSel;
     if (!s || s.gesture || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (e.pointerType !== 'touch') this.heroSelShowHelp(false);
     this.heroSelRefresh();
     if (!s.bounds) return;
     const handle = e.target.closest ? e.target.closest('.wf-hero-handle') : null;
@@ -6548,7 +6576,10 @@ class Component extends DCLogic {
       const a = g.before.anchor;
       this.heroSelSet(Math.min(a, g.down), Math.max(a, g.down), true, a, g.down);
     } else {
-      if (g.type === 'touch') s.word.focus({ preventScroll: true });
+      if (g.type === 'touch') {
+        s.word.focus({ preventScroll: true });
+        this.heroSelShowHelp(true);
+      }
       const extendByTap = g.type === 'touch' && g.before.start === g.before.end && g.before.start !== g.down;
       const anchor = extendByTap ? g.before.start : g.down;
       this.heroSelSet(Math.min(anchor, g.down), Math.max(anchor, g.down), true, anchor, g.down);
@@ -6591,6 +6622,7 @@ class Component extends DCLogic {
       return;
     }
     e.preventDefault();
+    this.heroSelShowHelp(e.key !== 'Escape');
     this.heroSelSet(Math.min(a, f), Math.max(a, f), true, a, f);
   }
 

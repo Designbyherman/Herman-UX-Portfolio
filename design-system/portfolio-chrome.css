@@ -73,7 +73,6 @@ html [data-portfolio-header] nav a {
   display: inline-flex; align-items: center; min-block-size: 24px;
 }
 html #wf-site-header .wf-editorial-identity, html #wf-about .site-name { white-space: normal; }
-html #wf-home .wf-hero-sentence-text { white-space: normal; overflow-wrap: anywhere; }
 html #wf-home .wf-hero-sentence { min-width: 0; }
 html #wf-project-shell .wf-section-link .wf-rail-label { white-space: normal; overflow-wrap: anywhere; }
 html #wf-project-shell .wf-research-stat-button:focus-visible {
