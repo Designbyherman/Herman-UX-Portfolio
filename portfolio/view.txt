@@ -187,7 +187,7 @@
 #wf-home .wf-hero-handle.is-br {left:calc(100% + var(--frame-line) / 2); top:calc(100% + var(--frame-line) / 2)}
 #wf-home .wf-hero-building {display:block; position:relative}
 /* Tablet/desktop: the frame hangs .17em of Designing below the headline row, and its
-   handles up to 4.5px more. Open the row gap so the frame clears the month labels by
+   handles up to 4.5px more. Open the row gap so the frame clears the change summary by
    at least 16px. (Phone keeps its own spacing; "and" sits between them there.) */
 @media(min-width:600px) {
   #wf-home .wf-hero-building {margin-top:max(0px, var(--hero-display) * .17 + 4.5px + 16px - var(--hero-row-gap))}
@@ -207,11 +207,6 @@
   line-height:1;
   color:var(--secondary);
 }
-/* Retain the legacy legend node without a visible row or reserved space. */
-#wf-home .wf-hero-legend {display:none} /* Keep metadata available to the controller, not as visible hero copy. */
-#wf-home .wf-hero-legend-row {grid-column:1 / -1; display:flex; flex-wrap:wrap; justify-content:space-between; column-gap:1.5em; row-gap:.4em; min-width:0}
-#wf-home .wf-hero-legend-title {color:var(--ink)}
-#wf-home .wf-hero-legend-range {white-space:nowrap; font-variant-numeric:tabular-nums}
 #wf-home .wf-hero-matrix {
   grid-area:matrix;
   display:grid;
@@ -257,7 +252,7 @@
   -webkit-user-select:text;
   cursor:auto;
 }
-#wf-home .wf-gt-preview[data-open]::before {content:"";position:absolute;inset-inline:0;height:16px}
+#wf-home .wf-gt-preview[data-open]::before {content:"";position:absolute;inset-inline:0;height:var(--gt-preview-bridge, 16px)}
 #wf-home .wf-gt-preview[data-side="above"]::before {top:100%}
 #wf-home .wf-gt-preview[data-side="below"]::before {bottom:100%}
 #wf-home .wf-gt-head {display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
@@ -500,8 +495,8 @@
       --hero-sentence:min(64px, calc(24px + 2.2cqi));
     }
   }
-  /* Phone hero: stack Designing / and, drop the weekday column so the full matrix
-     starts at the visible D, show alternate months only, and break the sentence
+  /* Phone hero: stack Designing / and, start the full matrix at the visible D,
+     and break the sentence
      into its two phrases. */
   @media(max-width:599px) {
     /* Spacing eases down with the display size and meets the tablet values at 600px. */
@@ -523,42 +518,36 @@
     #wf-home .wf-hero-sentence-group {display:block}
   }
 
-/* Selected A: outside gutters. Labels occupy the equal resting gaps; opacity only
-   changes on interaction. They are decorative calendar references, not entry dates. */
+/* Reserve the existing gap above the grid. Only opacity changes on interaction. */
 #wf-home .wf-hero-headline {--hero-axis-gap:32px; row-gap:0}
 #wf-home .wf-hero-building {margin-top:var(--hero-axis-above, 52px)}
 #wf-home .wf-hero-sentence {margin-top:var(--hero-axis-below, 22px)}
 #wf-home .wf-hero-calendar {position:relative}
-#wf-home .wf-hero-axis {
-  position:absolute; opacity:0; pointer-events:none;
-  transition:opacity 160ms ease; font-size:var(--hero-label); font-weight:400;
-  color:var(--secondary); line-height:16px;
+#wf-home .wf-hero-change-summary {
+  position:absolute;
+  inset-inline:0;
+  bottom:calc(100% + (var(--hero-axis-gap) - 16px) / 2);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:8px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 160ms ease;
+  font-size:var(--hero-label);
+  font-weight:400;
+  color:var(--secondary);
+  line-height:1.2;
+  overflow-wrap:anywhere;
 }
-#wf-home .wf-hero-axis-months {
-  display:flex; justify-content:space-between; left:0; right:0;
-  top:calc((var(--hero-axis-gap) + 16px) / -2); height:16px;
-}
-#wf-home .wf-hero-axis-days {left:-46px; top:0; bottom:0; width:34px}
-#wf-home .wf-hero-axis-days > span {position:absolute; right:0; transform:translateY(-50%)}
-#wf-home .wf-hero-axis-days > span:nth-child(1) {top:21.428571%}
-#wf-home .wf-hero-axis-days > span:nth-child(2) {top:50%}
-#wf-home .wf-hero-axis-days > span:nth-child(3) {top:78.571429%}
-#wf-home .wf-hero-axis-short {display:none}
+#wf-home .wf-hero-change-summary > :last-child {text-align:end}
 @media(hover:hover) {
-  #wf-home .wf-hero-calendar:hover .wf-hero-axis {opacity:1}
+  #wf-home .wf-hero-calendar:has(.wf-hero-matrix[data-gt-ready]):hover .wf-hero-change-summary {opacity:1}
 }
-#wf-home .wf-hero:has(.wf-gt-grid:focus-visible) .wf-hero-axis,
-#wf-home .wf-hero:has(.wf-gt-preview[data-open]) .wf-hero-axis,
-#wf-home .wf-hero:has(.wf-gt-explore[aria-expanded="true"]) .wf-hero-axis {opacity:1}
-@media(max-width:1099px) {
-  #wf-home .wf-hero-axis-days {left:-18px; width:12px}
-  #wf-home .wf-hero-axis-long {display:none}
-  #wf-home .wf-hero-axis-short {display:inline}
-}
+#wf-home .wf-hero:has(.wf-gt-grid:focus-visible) .wf-hero-change-summary,
+#wf-home .wf-hero:has(.wf-gt-preview[data-open]) .wf-hero-change-summary,
+#wf-home .wf-hero:has(.wf-gt-explore:is(:focus-visible, [aria-expanded="true"])) .wf-hero-change-summary {opacity:1}
 @media(max-width:599px) {
-  #wf-home .wf-hero-axis {font-size:10px}
-  #wf-home .wf-hero-axis-months > span:nth-child(even) {display:none}
-  #wf-home .wf-hero-axis-days {left:-16px; width:10px}
+  #wf-home .wf-hero-change-summary {font-size:10px}
 }
 
 /* The hero and introduction use the same centered column. The paragraph is
@@ -2974,15 +2963,15 @@
 
 
   <!-- HOMEPAGE HERO: one h1 reads "Designing and building so the next step makes sense"
-       The BUILDING matrix and its legend stay hidden from assistive technology inside the
-       h1 (text equivalent: the visually hidden "building"). Pass 3 makes the 116 green
+       The BUILDING matrix and its visual summary stay hidden from assistive technology inside the
+       h1 (text equivalent: the visually hidden "building"). Pass 3 makes the green
        squares browsable through the controls in #wf-gt, which sit outside the h1 so the
        heading's name never changes. -->
   <main id="portfolio-home-main" tabindex="-1">
     <section id="wf-home-intro" class="wf-hero wf-home-shell" aria-labelledby="wf-home-headline">
       <h1 id="wf-home-headline" class="wf-hero-headline" data-hero-layout="{{ heroLayout }}" style="{{ heroStyle }}">
         <span class="wf-hero-top"><span class="wf-hero-designing">Designing<span class="wf-hero-frame" aria-hidden="true"><span class="wf-hero-handle is-tl"></span><span class="wf-hero-handle is-tr"></span><span class="wf-hero-handle is-bl"></span><span class="wf-hero-handle is-br"></span></span></span> <span class="wf-hero-and">and</span></span>
-        <span class="wf-hero-building"><span class="wf-hero-sr"> building </span><span class="wf-hero-calendar" aria-hidden="true"><span class="wf-hero-axis wf-hero-axis-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></span><span class="wf-hero-axis wf-hero-axis-days"><span><span class="wf-hero-axis-long">Mon</span><span class="wf-hero-axis-short">M</span></span><span><span class="wf-hero-axis-long">Wed</span><span class="wf-hero-axis-short">W</span></span><span><span class="wf-hero-axis-long">Fri</span><span class="wf-hero-axis-short">F</span></span></span><span class="wf-hero-legend"><span class="wf-hero-legend-row"><span class="wf-hero-legend-title">Selected GuideThread changes</span><span class="wf-hero-legend-range">{{ heroRangeLabel }}</span></span></span><span class="wf-hero-matrix"><sc-for list="{{ heroCells }}" as="cell" hint-placeholder-count="53"><span class="{{ cell.cls }}"></span></sc-for></span></span></span>
+        <span class="wf-hero-building"><span class="wf-hero-sr"> building </span><span class="wf-hero-calendar" aria-hidden="true"><span class="wf-hero-change-summary"><span>{{ heroRangeLabel }}</span><span>{{ heroChangeCount }}</span></span><span class="wf-hero-matrix"><sc-for list="{{ heroCells }}" as="cell" hint-placeholder-count="53"><span class="{{ cell.cls }}"></span></sc-for></span></span></span>
         <span class="wf-hero-sentence"><span class="wf-hero-sentence-text"><span class="wf-hero-sentence-group">so the next step</span> <span class="wf-hero-sentence-group">makes sense</span></span></span>
       </h1>
       <!-- Pass 2: instructions (referenced by aria-describedby once the selector initialises)
@@ -3003,8 +2992,8 @@
           <p class="wf-gt-summary"></p>
         </div>
         <div class="wf-gt-phone">
-          <button type="button" id="wf-gt-explore" class="wf-gt-explore" aria-expanded="false" aria-controls="wf-gt-viewer"><span class="wf-gt-explore-mark" aria-hidden="true"></span>Explore changes</button>
-          <div id="wf-gt-viewer" class="wf-gt-viewer" role="region" aria-label="GuideThread changes">
+          <button type="button" id="wf-gt-explore" class="wf-gt-explore" aria-expanded="false" aria-controls="wf-gt-viewer" aria-describedby="wf-gt-collection"><span class="wf-gt-explore-mark" aria-hidden="true"></span>Explore changes</button>
+          <div id="wf-gt-viewer" class="wf-gt-viewer" role="region" aria-label="GuideThread changes in chronological order">
             <div class="wf-gt-viewer-top"><p class="wf-gt-count"></p><button type="button" class="wf-gt-close" aria-label="Close changes"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"></path></svg></button></div>
             <div class="wf-gt-nav"><button type="button" class="wf-gt-prev">Previous</button><button type="button" class="wf-gt-next">Next</button></div>
             <p class="wf-gt-label"></p>
@@ -3013,6 +3002,7 @@
             <p class="wf-gt-summary"></p>
           </div>
         </div>
+        <span id="wf-gt-collection" class="wf-hero-help">{{ heroChangeDescription }}</span>
         <span id="wf-gt-help" class="wf-hero-help">Use the arrow keys to move between changes. Home and End go to the first and last. Enter or Space pins the preview. Escape closes it.</span>
         <span id="wf-gt-status" class="wf-hero-sr" aria-live="polite"></span>
       </div>
@@ -6647,7 +6637,7 @@ class Component extends DCLogic {
       // Mapping order: columns left to right, green cells top to bottom in each column.
       const green = [];
       for (let c = 0; c < 53; c++) for (let r = 0; r < 7; r++) if (isGreen(r * 53 + c)) green.push(r * 53 + c);
-      if (green.length !== 116 || src.entries.length !== green.length) throw new Error(`${src.entries.length} entries for ${green.length} green squares`);
+      if (!green.length || src.entries.length !== green.length) throw new Error(`${src.entries.length} entries for ${green.length} green squares`);
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const ids = new Set();
       const taken = new Set();
@@ -6677,11 +6667,13 @@ class Component extends DCLogic {
       const last = entries[entries.length - 1];
       const sameYear = first.iso.slice(0, 4) === last.iso.slice(0, 4);
       const start = sameYear ? first.date.slice(0, first.date.lastIndexOf(',')) : first.date;
+      const changeNoun = entries.length === 1 ? 'change' : 'changes';
       this._gtData = {
         entries,
         byCell: new Map(entries.map((e) => [e.cell, e])),
         rangeLabel: `${start} – ${last.date}`,
-        rangeSpoken: `${start} to ${last.date}`,
+        countLabel: `${entries.length} selected ${changeNoun}`,
+        description: `A chronological collection of ${entries.length} selected product ${changeNoun}, oldest first. ${start} to ${last.date}.`,
       };
     } catch (err) {
       if (typeof console !== 'undefined') console.warn(`GuideThread BUILDING data not used (${err.message}); the hero stays static.`);
@@ -6701,8 +6693,9 @@ class Component extends DCLogic {
     const root = document.getElementById('wf-gt');
     const section = document.getElementById('wf-home-intro');
     const matrix = section && section.querySelector('.wf-hero-matrix');
+    const summary = section && section.querySelector('.wf-hero-change-summary');
     const status = document.getElementById('wf-gt-status');
-    if (!data || !root || !matrix || !status || !matrix.getClientRects().length) return;
+    if (!data || !root || !matrix || !summary || !status || !matrix.getClientRects().length) return;
     // The rendered squares must be exactly the artwork the data was validated against.
     const squares = Array.from(matrix.children);
     if (squares.length !== 7 * 53) return;
@@ -6712,7 +6705,7 @@ class Component extends DCLogic {
     const viewer = pick(root, '.wf-gt-viewer');
     const fields = (box) => ({ label: pick(box, '.wf-gt-label'), title: pick(box, '.wf-gt-title'), date: pick(box, '.wf-gt-date'), summary: pick(box, '.wf-gt-summary'), close: pick(box, '.wf-gt-close') });
     const g = {
-      data, root, section, matrix, squares, status, preview, viewer,
+      data, root, section, matrix, squares, summary, status, preview, viewer,
       grid: pick(root, '.wf-gt-grid'),
       explore: pick(root, '.wf-gt-explore'),
       pv: fields(preview),
@@ -6747,11 +6740,11 @@ class Component extends DCLogic {
     this.gtListen(g, true);
     g.grid.setAttribute('tabindex', '0');
     g.grid.setAttribute('role', 'slider');
-    g.grid.setAttribute('aria-label', `Selected GuideThread changes, ${data.rangeSpoken}`);
+    g.grid.setAttribute('aria-label', 'Selected GuideThread changes');
     g.grid.setAttribute('aria-orientation', 'horizontal');
     g.grid.setAttribute('aria-valuemin', '1');
     g.grid.setAttribute('aria-valuemax', String(data.entries.length));
-    g.grid.setAttribute('aria-describedby', 'wf-gt-help');
+    g.grid.setAttribute('aria-describedby', 'wf-gt-collection wf-gt-help');
     this._gt = g;
     this.gtSetValue(0);
     root.setAttribute('data-gt-ready', '');
@@ -6918,7 +6911,9 @@ class Component extends DCLogic {
     const edge = 12;
     const gap = 14;
     const x = Math.max(edge, Math.min(vw - edge - w, c.left + c.width / 2 - w / 2));
-    const above = m.top - gap - h;
+    // Leave the collection summary visible when the preview opens above the grid.
+    const aboveGap = Math.max(gap, m.top - g.summary.getBoundingClientRect().top + 4);
+    const above = m.top - aboveGap - h;
     const below = m.bottom + gap;
     let y;
     let side;
@@ -6928,6 +6923,7 @@ class Component extends DCLogic {
     else { y = below; side = 'below'; }
     g.preview.style.left = `${Math.round(x - s.left)}px`;
     g.preview.style.top = `${Math.round(y - s.top)}px`;
+    g.preview.style.setProperty('--gt-preview-bridge', `${side === 'above' ? aboveGap + 2 : gap + 2}px`);
     g.preview.setAttribute('data-side', side);
   }
 
@@ -8072,7 +8068,9 @@ class Component extends DCLogic {
       homeDisplay: view === 'home' ? 'block' : 'none',
       heroLayout: this.state.heroMetrics ? this.state.heroMetrics.layout : 'left',
       heroStyle: this.heroStyle(),
-      heroRangeLabel: this.gtData() ? this.gtData().rangeLabel : '',
+      heroRangeLabel: this.gtData()?.rangeLabel || '',
+      heroChangeCount: this.gtData()?.countLabel || '',
+      heroChangeDescription: this.gtData()?.description || '',
       heroCells: this.heroCellList(),
       projectDisplay: view !== 'project' ? 'none' : (isMobile ? 'block' : 'grid'),
       selectedProjectName: selectedProject.name,
