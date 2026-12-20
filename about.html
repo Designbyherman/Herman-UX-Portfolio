@@ -1,125 +1,124 @@
-<!DOCTYPE html>
-<html lang="en" class="light-theme">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work done by Herman</title>
-
-    <link rel="stylesheet" href="css/global.css" />
-    <link rel="stylesheet" href="css/Navigation.css">
-    <link rel="stylesheet" href="css/components.css">
-
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>About — Herman Green III · Product Designer</title>
+  <meta name="description" content="About Herman Green III, a product designer based in Austin with a background in customer service, product support, and operations.">
+  <link rel="canonical" href="https://www.designbyherman.com/about.html">
+  <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Herman Green III">
+  <meta property="og:title" content="About — Herman Green III · Product Designer">
+  <meta property="og:description" content="About Herman Green III, a product designer based in Austin with a background in customer service, product support, and operations.">
+  <meta property="og:url" content="https://www.designbyherman.com/about.html">
+  <meta property="og:image" content="https://www.designbyherman.com/social/portfolio.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="About — Herman Green III · Product Designer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./design-system/portfolio-footer.css">
+  <link rel="stylesheet" href="./design-system/portfolio-chrome.css">
+  <script src="./design-system/portfolio-chrome.js" defer></script>
+  <style>
+    :root {
+      --font-body: "Inter", Arial, sans-serif;
+      --font-display: Georgia, "Times New Roman", serif;
+      --paper: #101010;
+      --ink: #f2f0ec;
+      --secondary: #b5b5b5;
+      --rule: #303030;
+      --gutter: clamp(20px, 2vw, 36px);
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { margin: 0; background: var(--paper); }
+    body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; border-radius: 2px; }
+    .shell { padding-inline: var(--gutter); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; z-index: 10; left: var(--gutter); top: 12px; padding: 12px 16px; background: var(--ink); color: var(--paper); transform: translateY(-200%); }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding-block: 25px; }
+    /* Matches the homepage identity as it renders: two 13px regular secondary-gray lines, 4px apart. */
+    .site-name { display: grid; gap: 4px; font-size: 13px; font-weight: 400; color: var(--secondary); white-space: nowrap; text-decoration: none; }
+    .site-nav { display: flex; align-items: center; gap: clamp(14px, 2.7vw, 38px); font-size: 13px; font-weight: 550; }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; }
+    .site-name:hover { text-decoration: underline; }
+    .about-intro { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.15fr); align-items: start; column-gap: clamp(36px, 5vw, 88px); padding-block: clamp(64px, 6vw, 112px) clamp(52px, 6vw, 100px); }
+    .about-title { font-family: var(--font-display); font-size: clamp(80px, 11vw, 168px); font-weight: bold; letter-spacing: -.065em; line-height: .95; }
+    .about-copy { min-width: 0; max-width: 58rem; }
+    .about-lead { font-size: clamp(24px, 2.1vw, 34px); font-weight: 500; letter-spacing: -.035em; line-height: 1.25; }
+    .about-body { margin-top: 24px; font-size: clamp(17px, 1.55vw, 24px); line-height: 1.5; }
+    .about-body p + p { margin-top: 24px; }
+    .resume-link { display: inline-block; margin-top: 30px; font-size: clamp(17px, 1.55vw, 24px); line-height: 1.5; }
+    .resume-link:hover { text-decoration-thickness: 2px; }
+    #main-content { scroll-margin-top: 20px; }
+    @media (max-width: 900px) {
+      .about-intro { grid-template-columns: minmax(0, 1fr); row-gap: 32px; padding-block: 48px 48px; }
+      .about-title { font-size: clamp(72px, 14vw, 112px); }
+      .about-copy { max-width: 44rem; }
+      .about-lead { font-size: clamp(24px, 3.6vw, 30px); }
+      .about-body, .resume-link { font-size: 18px; }
+    }
+    @media (max-width: 600px) {
+    }
+    @media (max-width: 410px) {
+      .site-header { padding-block: 20px; gap: 12px; }
+      .site-nav { font-size: 12px; gap: 11px; }
+      .site-name { font-size: 13px; }
+    }
+  </style>
 </head>
-<body>
-    <header>
-        <div class="header-inner">
-
-            <a href="index.html" aria-label="Go to Herman Green III Homepage">
-
-  <img src="images\Herman-logo.png" alt="Herman Green III Logo" class="logo-placeholder" width="72" height="auto">
-</a>
-
-
-            <nav class="nav-links">
-<a href="index.html" aria-label="Go to Home Page">Home</a>
-                <a href="https://drive.google.com/file/d/1AQlzDA_q3027HezhQmrfD_kmDTS8iwdf/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
-
-
-
-                <a href="about.html">About</a>
-                <a href="index.html#contact">Contact</a>
-            </nav>
-            <button class="hamburger" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+<body id="wf-about">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header shell" data-portfolio-header>
+    <a class="site-name" href="/"><span>Herman Green III</span><span>Product Designer</span></a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="/#work">Work</a>
+      <a href="./about.html" aria-current="page">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main-content" class="shell" tabindex="-1">
+    <section class="about-intro" aria-labelledby="about-title">
+      <h1 id="about-title" class="about-title">About</h1>
+      <div class="about-copy">
+        <p class="about-lead">I’m Herman, a product designer based in Austin.</p>
+        <div class="about-body">
+          <p>Before I started designing products, I spent nearly a decade helping people navigate them. In customer service, product support and operations, I saw how often someone needed help simply because instructions were unclear or a system left them guessing.</p>
+          <p>That experience shapes what I pay attention to when I design and build digital products and internal tools. I’m especially interested in where automation can save someone a step and where they need enough context to make their own call.</p>
         </div>
-        <div class="mobile-menu">
-<a href="index.html" aria-label="Go to Home Page">Home</a>
-            <a href="https://drive.google.com/file/d/1AQlzDA_q3027HezhQmrfD_kmDTS8iwdf/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
-
-
-
-            <a href="about.html">About</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </header>
-    <div class="header-spacer"></div>
-
-
-
-    <main>
-
-     <section class="intro-section container page-about">
-  <!-- Title Block -->
-  <div class="about-title-block">
-    <h1 class="about-main-heading">Hi, I'm Herman Green III</h1>
-    <h3 class="about-sub-heading">UX Designer & Strategist | Academic + Tech Platforms</h3>
-  </div>
-
-  <!-- Responsive Image (same image, one block, responsive on all screens) -->
-  <div class="intro-photo">
-    <img src="images/Herman-green-photo.jpg" alt="Herman's Photo" class="responsive-photo">
-  </div>
-
-  <!-- Content Block (Animated header + text + button) -->
-  <div class="content-block">
-    <div class="animated-header">
-      <div class="line">
-        <span class="static-text">I turn</span>
-        <div class="word-container from-word">
-          <span class="animated-word negative">friction</span>
-          <span class="animated-word negative">noise</span>
-          <span class="animated-word negative">guesswork</span>
-          <span class="animated-word negative">"huh?"</span>
-        </div>
+        <a class="resume-link" href="./assets/herman-green-iii-resume.pdf" target="_blank" rel="noopener">View résumé (PDF) <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
       </div>
-      <div class="line">
-        <span class="static-text">Into</span>
-        <div class="word-container to-word">
-          <span class="animated-word positive">Flow</span>
-          <span class="animated-word positive">Narrative</span>
-          <span class="animated-word positive">Guidance</span>
-          <span class="animated-word positive">"Aha!"</span>
-        </div>
+    </section>
+  </main>
+  <footer id="contact" tabindex="-1" class="portfolio-footer" aria-labelledby="contact-title">
+    <div class="pf-facts" role="group" aria-label="At a glance">
+      <p>Austin, Texas</p>
+      <p>Product Designer</p>
+      <p>Digital products · Internal tools</p>
+    </div>
+    <div class="pf-contact">
+      <p class="pf-conversation">The next step starts with a conversation.</p>
+      <h2 id="contact-title" class="pf-title">Get in touch</h2>
+      <div class="pf-details">
+        <a class="pf-email" href="mailto:designbyherman@gmail.com">designbyherman@gmail.com</a>
+        <nav class="pf-links" aria-label="Contact links">
+          <a href="https://www.linkedin.com/in/designbyherman/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="pf-sr-only"> (opens in a new tab)</span></a>
+          <a href="./site-map.html">Site map</a>
+          <a href="./assets/herman-green-iii-resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span><span class="pf-sr-only"> (PDF, opens in a new tab)</span></a>
+        </nav>
+        <p class="pf-copyright">© 2026 Herman Green III</p>
       </div>
     </div>
-
-    <div class="about-text-content">
-      <p class="about-paragraph">
-        I specialize in turning complex user challenges into intuitive, data-driven solutions.
-        With 8+ years of experience spanning UX design, product strategy, and retention, I bridge business goals with user needs to deliver measurable results.
-      </p>
-
-      <p class="about-paragraph">
-        Most recently, I led the redesign of
-        <a href="case-study-acc.html">Austin Community College's course evaluation guide</a>,
-        resulting in a measurable reduction in friction for mobile-first users.
-        My approach centers on usability, accessibility, and trust—especially in systems where adoption is critical.
-      </p>
-
-      <p class="about-paragraph">
-        I'm energized by thoughtful UX strategy, continuous iteration, and human-centered outcomes.
-        When I'm not designing, you'll find me exploring Austin's trails, painting, or crate-digging for new music.
-      </p>
-
-      <a href="mailto:designbyherman@gmail.com" class="connect-button">
-        Let's Connect
-      </a>
-    </div>
-  </div>
-</section>
-
-
-
-      
-
-      
-    </main>
-
-    <script src="js/main.js"></script>
-
-  </body>
+  </footer>
+</body>
 </html>

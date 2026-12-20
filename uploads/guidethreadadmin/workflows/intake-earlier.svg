@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="358" viewBox="0 0 2048 358" font-family="Arial, sans-serif" text-anchor="middle">
+<rect width="2048" height="358" fill="#f7f7f6"/>
+<rect class="step" x="27" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="154" y="140" font-size="20" font-weight="700" fill="#536070">SOURCE</text>
+<text x="154" y="188" font-size="28" font-weight="700" fill="#172237">Find resource</text>
+<text x="154" y="230" font-size="23" font-weight="400" fill="#485666">Post or link</text>
+<path d="M282 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="317" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="444" y="140" font-size="20" font-weight="700" fill="#536070">CHATGPT</text>
+<text x="444" y="188" font-size="28" font-weight="700" fill="#172237">Draft entry</text>
+<text x="444" y="230" font-size="23" font-weight="400" fill="#485666">Proposed fields</text>
+<path d="M572 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="607" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="734" y="140" font-size="20" font-weight="700" fill="#536070">BROWSER</text>
+<text x="734" y="188" font-size="28" font-weight="700" fill="#172237">Check link</text>
+<text x="734" y="230" font-size="23" font-weight="400" fill="#485666">What it opens</text>
+<path d="M862 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="897" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="1024" y="140" font-size="20" font-weight="700" fill="#536070">CHATGPT</text>
+<text x="1024" y="188" font-size="28" font-weight="700" fill="#172237">Review, decide</text>
+<text x="1024" y="230" font-size="23" font-weight="400" fill="#485666">In conversation</text>
+<path d="M1152 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="1187" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="1314" y="140" font-size="20" font-weight="700" fill="#536070">CODEX</text>
+<text x="1314" y="188" font-size="28" font-weight="700" fill="#172237">Update files</text>
+<text x="1314" y="230" font-size="23" font-weight="400" fill="#485666">Apply decision</text>
+<path d="M1442 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="1477" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="1604" y="140" font-size="20" font-weight="700" fill="#536070">OUTCOME</text>
+<text x="1604" y="188" font-size="28" font-weight="700" fill="#172237">Status saved</text>
+<text x="1604" y="230" font-size="23" font-weight="400" fill="#485666">After handoff</text>
+<path d="M734 98V54H444" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M444 54V95" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M436 85l8 10 8 -10" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="589" y="36" font-size="23" font-weight="400" fill="#485666">Revise draft</text>
+<path d="M1314 98V54H1024" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M1024 54V95" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M1016 85l8 10 8 -10" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1169" y="36" font-size="23" font-weight="400" fill="#485666">Discuss report</text>
+</svg>

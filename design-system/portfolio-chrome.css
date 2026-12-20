@@ -1,0 +1,133 @@
+/* Shared persistent navigation; existing header typography/gutters remain owned
+   by each page. Keep dialogs (currently z-index 40) above the header. */
+:root {
+  --portfolio-header-height: 72px;
+  --portfolio-header-gap: 24px;
+}
+#wf-site-header,
+#wf-about [data-portfolio-header] {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #101010;
+  color: #f2f0ec;
+  overflow: visible;
+}
+/* The component runtime (support.js FULL_PAGE_CSS, injected after this sheet)
+   fixes #dc-root and its .sc-host at 100% of the viewport while the page content
+   overflows them. .sc-host is the header's sticky containing block, so let it
+   grow with its content; otherwise the header releases after one screen. */
+html #dc-root,
+html #dc-root > .sc-host {
+  height: auto;
+  min-height: 100%;
+}
+/* Only the narrow lower edge blurs passing content. The opaque header and its
+   links stay sharp; the edge never intercepts mouse or touch input. */
+[data-portfolio-header]::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 16px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(16,16,16,.55), rgba(16,16,16,0));
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+html :is(#wf-home-intro, #wf-home-selected-work, #wf-home-about, #wf-home-contact),
+html #wf-about :is(#main-content, #contact) {
+  scroll-margin-top: calc(var(--portfolio-header-height) + var(--portfolio-header-gap));
+}
+#wf-about .skip-link { z-index: 31; }
+/* Zero-size baseline markers let the helper compare actual letter ink, rather
+   than a line box. They add no copy, button padding or navigation-row height. */
+.wf-ink-baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  vertical-align: baseline;
+  line-height: 0;
+  pointer-events: none;
+}
+
+/* Focus, enlarged text and system contrast for the shared portfolio chrome. */
+.portfolio-skip-link {
+  position: fixed; z-index: 39; top: 8px; inset-inline-start: 12px;
+  padding: 10px 14px; transform: translateY(calc(-100% - 12px));
+  background: #f2f0ec; color: #101010; font: 600 1rem/1.4 system-ui;
+}
+.portfolio-skip-link:focus { transform: none; outline: 3px solid #1a63c6; outline-offset: 2px; }
+#portfolio-home-main, #portfolio-case-main {
+  scroll-margin-top: calc(var(--portfolio-header-height) + var(--portfolio-header-gap));
+}
+html #wf-site-header, html #wf-about [data-portfolio-header] { flex-wrap: wrap; }
+html #wf-site-header nav, html #wf-about .site-nav { flex-wrap: wrap; min-width: 0; }
+html [data-portfolio-header] nav a {
+  display: inline-flex; align-items: center; min-block-size: 24px;
+}
+html #wf-site-header .wf-editorial-identity, html #wf-about .site-name { white-space: normal; }
+html #wf-home .wf-hero-sentence-text { white-space: normal; overflow-wrap: anywhere; }
+html #wf-home .wf-hero-sentence { min-width: 0; }
+html #wf-project-shell .wf-section-link .wf-rail-label { white-space: normal; overflow-wrap: anywhere; }
+html #wf-project-shell .wf-research-stat-button:focus-visible {
+  outline: 2px solid #232323; outline-offset: -2px;
+}
+html #wf-project-shell .wf-research-hit:focus-visible {
+  stroke: #232323; stroke-width: 3; vector-effect: non-scaling-stroke;
+}
+html .cs-concept[data-caption-flow] .cs-concept-copy {
+  position: relative; inset: auto; width: auto;
+  padding: 20px var(--cs-presentation-padding); background: #161616;
+}
+html .gt-lightbox-scrollarea { min-height: 0; }
+html .gt-lightbox-btn { min-inline-size: 24px; min-block-size: 24px; }
+html .gt-lightbox-toolbar-controls { min-width: 0; }
+html .gt-media:focus-visible { outline: 2px solid #f4f4f4; outline-offset: -3px; }
+html .portfolio-prototype-link {
+  display: block; width: fit-content; margin: 12px auto 0;
+  color: inherit; text-underline-offset: .18em;
+}
+@media (max-width: 360px) {
+  html #wf-site-header, html #wf-about [data-portfolio-header] { gap: 8px; }
+  html #wf-site-header nav, html #wf-about .site-nav { gap: 9px; }
+}
+@media (forced-colors: active) {
+  html #wf-home :is(.wf-hero-designing[data-interactive], .wf-gt-grid):focus-visible,
+  html #wf-project-shell .wf-research-stat-button:focus-visible {
+    outline: 2px solid Highlight; outline-offset: 2px;
+  }
+  html #wf-home .wf-hero-frame { border-color: CanvasText; }
+  html #wf-home .wf-hero-matrix { forced-color-adjust: none; }
+  html #wf-project-shell .wf-research-hit:focus-visible { stroke: Highlight; }
+  html #wf-project-shell :is(.wf-section-link[aria-current=true], .gta-options label:has(:checked), .syn-touchpoint-tab:has(:checked)) {
+    text-decoration: underline; text-underline-offset: .2em;
+  }
+  html #wf-project-shell :is(.gta-options label, .syn-touchpoint-tab, .gt-lightbox-btn) { border-color: ButtonText; }
+  html .cs-concept .cs-concept-copy {
+    position: relative; inset: auto; width: auto;
+    padding: 20px var(--cs-presentation-padding); background: Canvas; color: CanvasText;
+  }
+}
+
+html #wf-project-shell .gta-options label { border-color: #747474; }
+html #wf-project-shell .gta-options label:has(:checked) {
+  border-color: #a1a1a1; text-decoration: underline; text-underline-offset: .24em;
+}
+@media (forced-colors: active) {
+  html #wf-project-shell .gta-options label,
+  html #wf-project-shell .gta-options label:has(:checked) { border-color: ButtonText; }
+}
+
+html #wf-project-shell .wf-section-nav { max-inline-size: 100%; }
+@media (forced-colors: active) {
+  html #wf-project-shell .syn-touchpoint-tab::after {
+    forced-color-adjust: none; background: Highlight;
+  }
+}

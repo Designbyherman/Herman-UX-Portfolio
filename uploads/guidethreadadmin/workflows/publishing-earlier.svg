@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="358" viewBox="0 0 2048 358" font-family="Arial, sans-serif" text-anchor="middle">
+<rect width="2048" height="358" fill="#f7f7f6"/>
+<rect class="step" x="27" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="154" y="140" font-size="20" font-weight="700" fill="#536070">CHATGPT</text>
+<text x="154" y="188" font-size="28" font-weight="700" fill="#172237">Plan update</text>
+<text x="154" y="230" font-size="23" font-weight="400" fill="#485666">Discuss the change</text>
+<path d="M282 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="317" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="444" y="140" font-size="20" font-weight="700" fill="#536070">SUPABASE</text>
+<text x="444" y="188" font-size="28" font-weight="700" fill="#172237">Publish records</text>
+<text x="444" y="230" font-size="23" font-weight="400" fill="#485666">Mark entries live</text>
+<path d="M572 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="607" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="734" y="140" font-size="20" font-weight="700" fill="#536070">CODEX</text>
+<text x="734" y="188" font-size="28" font-weight="700" fill="#172237">Edit site files</text>
+<text x="734" y="230" font-size="23" font-weight="400" fill="#485666">Update page list</text>
+<path d="M862 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="897" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="1024" y="140" font-size="20" font-weight="700" fill="#536070">GITHUB</text>
+<text x="1024" y="188" font-size="28" font-weight="700" fill="#172237">Push change</text>
+<text x="1024" y="230" font-size="23" font-weight="400" fill="#485666">Submit for deploy</text>
+<path d="M1152 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="1187" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="1314" y="140" font-size="20" font-weight="700" fill="#536070">NETLIFY</text>
+<text x="1314" y="188" font-size="28" font-weight="700" fill="#172237">Deploy site</text>
+<text x="1314" y="230" font-size="23" font-weight="400" fill="#485666">Build and deploy</text>
+<path d="M1442 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="1477" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="1604" y="140" font-size="20" font-weight="700" fill="#536070">BROWSER</text>
+<text x="1604" y="188" font-size="28" font-weight="700" fill="#172237">Check live site</text>
+<text x="1604" y="230" font-size="23" font-weight="400" fill="#485666">Public pages</text>
+<path d="M1732 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="1767" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="1894" y="140" font-size="20" font-weight="700" fill="#536070">OUTCOME</text>
+<text x="1894" y="188" font-size="28" font-weight="700" fill="#172237">Looks right</text>
+<text x="1894" y="230" font-size="23" font-weight="400" fill="#485666">Verified by me</text>
+<path d="M734 98V54H154V95" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M146 85l8 10 8 -10" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M444 98V54" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<text x="444" y="36" font-size="23" font-weight="400" fill="#485666">SQL error</text>
+<text x="734" y="36" font-size="23" font-weight="400" fill="#485666">Clarify task</text>
+<path d="M1604 260V304H734V263" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M726 273l8 -10 8 10" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1024 260V304" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<text x="1024" y="339" font-size="23" font-weight="400" fill="#485666">Revise files</text>
+<path d="M1314 260V304" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<text x="1314" y="339" font-size="23" font-weight="400" fill="#485666">Build error</text>
+<text x="1604" y="339" font-size="23" font-weight="400" fill="#485666">Fix site output</text>
+</svg>

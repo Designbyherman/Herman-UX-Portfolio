@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="358" viewBox="0 0 2048 358" font-family="Arial, sans-serif" text-anchor="middle">
+<rect width="2048" height="358" fill="#f7f7f6"/>
+<rect class="step" x="27" y="98" width="254" height="162" rx="8" fill="#e4f0ec" stroke="#128364" stroke-width="2" stroke-dasharray="none"/>
+<text x="154" y="140" font-size="20" font-weight="700" fill="#126e58">ADMIN</text>
+<text x="154" y="188" font-size="28" font-weight="700" fill="#172237">Start run</text>
+<text x="154" y="230" font-size="23" font-weight="400" fill="#485666">Now or on schedule</text>
+<path d="M282 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="317" y="98" width="254" height="162" rx="8" fill="#e4f0ec" stroke="#128364" stroke-width="2" stroke-dasharray="none"/>
+<text x="444" y="140" font-size="20" font-weight="700" fill="#126e58">ADMIN</text>
+<text x="444" y="188" font-size="28" font-weight="700" fill="#172237">Read result</text>
+<text x="444" y="230" font-size="23" font-weight="400" fill="#485666">Published or failed</text>
+<path d="M572 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="607" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="734" y="140" font-size="20" font-weight="700" fill="#536070">BROWSER</text>
+<text x="734" y="188" font-size="28" font-weight="700" fill="#172237">Check live site</text>
+<text x="734" y="230" font-size="23" font-weight="400" fill="#485666">Public pages</text>
+<path d="M862 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="897" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="1024" y="140" font-size="20" font-weight="700" fill="#536070">OUTCOME</text>
+<text x="1024" y="188" font-size="28" font-weight="700" fill="#172237">Looks right</text>
+<text x="1024" y="230" font-size="23" font-weight="400" fill="#485666">Verified by me</text>
+<rect class="step" x="1477" y="98" width="544" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="1749" y="140" font-size="20" font-weight="700" fill="#536070">RELEVANT TOOL</text>
+<text x="1749" y="188" font-size="28" font-weight="700" fill="#172237">Investigate and correct</text>
+<text x="1749" y="230" font-size="23" font-weight="400" fill="#485666">ChatGPT may help explain</text>
+<path d="M1749 98V54H154V95" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M734 54V95" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M444 260V304H1749V263" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M734 260V304" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M146 85l8 10 8 -10" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="154" y="36" font-size="23" font-weight="400" fill="#485666">Retry run</text>
+<path d="M726 85l8 10 8 -10" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="734" y="36" font-size="23" font-weight="400" fill="#485666">Recheck</text>
+<path d="M1741 273l8 -10 8 10" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="444" y="339" font-size="23" font-weight="400" fill="#485666">Run failed</text>
+<text x="734" y="339" font-size="23" font-weight="400" fill="#485666">Needs work</text>
+</svg>

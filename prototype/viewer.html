@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prototype Viewer</title>
+  <title>ACC course evaluation prototype viewer</title>
   <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  html, body {
+    background: transparent;
+  }
+
   body {
-    background: #111110;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -240,13 +243,14 @@
 </style>
 </head>
 <body>
-  <div class="phone-stage">
+  <main class="phone-stage">
+    <h1 class="frame-heading">ACC course evaluation prototype viewer</h1>
     <div class="side-button action-button" aria-hidden="true"></div>
     <div class="side-button volume-up" aria-hidden="true"></div>
     <div class="side-button volume-down" aria-hidden="true"></div>
     <div class="side-button power-button" aria-hidden="true"></div>
     <div class="iphone-shell">
-      <div class="status-area">
+      <div class="status-area" aria-hidden="true">
         <div class="status-time">9:41</div>
         <div class="dynamic-island"></div>
         <div class="status-icons" aria-hidden="true">
@@ -266,6 +270,6 @@
         <iframe class="iphone-screen" src="acc-eval-modern.html" title="ACC course evaluation mobile prototype"></iframe>
       </div>
     </div>
-  </div>
+  </main>
 </body>
 </html>

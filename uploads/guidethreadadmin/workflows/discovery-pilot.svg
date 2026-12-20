@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="358" viewBox="0 0 2048 358" font-family="Arial, sans-serif" text-anchor="middle">
+<rect width="2048" height="358" fill="#f7f7f6"/>
+<rect class="step" x="27" y="98" width="254" height="162" rx="8" fill="#e4f0ec" stroke="#128364" stroke-width="2" stroke-dasharray="none"/>
+<text x="154" y="140" font-size="20" font-weight="700" fill="#126e58">ADMIN</text>
+<text x="154" y="188" font-size="28" font-weight="700" fill="#172237">Save offer</text>
+<text x="154" y="230" font-size="23" font-weight="400" fill="#485666">Keep the source</text>
+<path d="M282 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="317" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="444" y="140" font-size="20" font-weight="700" fill="#536070">CURATOR</text>
+<text x="444" y="188" font-size="28" font-weight="700" fill="#172237">Ask if needed</text>
+<text x="444" y="230" font-size="23" font-weight="400" fill="#485666">On original post</text>
+<path d="M572 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="607" y="98" width="254" height="162" rx="8" fill="#e4f0ec" stroke="#128364" stroke-width="2" stroke-dasharray="none"/>
+<text x="734" y="140" font-size="20" font-weight="700" fill="#126e58">ADMIN</text>
+<text x="734" y="188" font-size="28" font-weight="700" fill="#172237">Track request</text>
+<text x="734" y="230" font-size="23" font-weight="400" fill="#485666">Record comment</text>
+<path d="M862 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="897" y="98" width="254" height="162" rx="8" fill="#fff" stroke="#cbd1d6" stroke-width="2" stroke-dasharray="none"/>
+<text x="1024" y="140" font-size="20" font-weight="700" fill="#536070">BROWSER</text>
+<text x="1024" y="188" font-size="28" font-weight="700" fill="#172237">Check access</text>
+<text x="1024" y="230" font-size="23" font-weight="400" fill="#485666">Inspect the link</text>
+<path d="M1152 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="1187" y="98" width="254" height="162" rx="8" fill="#e4f0ec" stroke="#128364" stroke-width="2" stroke-dasharray="none"/>
+<text x="1314" y="140" font-size="20" font-weight="700" fill="#126e58">ADMIN</text>
+<text x="1314" y="188" font-size="28" font-weight="700" fill="#172237">Review gaps</text>
+<text x="1314" y="230" font-size="23" font-weight="400" fill="#485666">Hold if unclear</text>
+<path d="M1442 179h31l-10 -8m10 8-10 8" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect class="step" x="1477" y="98" width="254" height="162" rx="8" fill="#e4f0ec" stroke="#128364" stroke-width="2" stroke-dasharray="none"/>
+<text x="1604" y="140" font-size="20" font-weight="700" fill="#126e58">ADMIN</text>
+<text x="1604" y="188" font-size="28" font-weight="700" fill="#172237">Send to Intake</text>
+<text x="1604" y="230" font-size="23" font-weight="400" fill="#485666">Verified only</text>
+<path d="M1314 98V54H1024" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M1024 54V95" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M1016 85l8 10 8 -10" stroke="#51606a" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1169" y="36" font-size="23" font-weight="400" fill="#485666">Recheck missing material</text>
+</svg>

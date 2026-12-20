@@ -24,7 +24,7 @@
   --amber-light: #f59e0b;
   --amber-pale:  #fffbeb;
   --muted:       #4b5563;
-  --faint:       #6b7280;
+  --faint:       #5f6672;
   --white:       #ffffff;
   --green:       #065f46;
   --green-bg:    #ecfdf5;
@@ -63,7 +63,7 @@ body::-webkit-scrollbar {
 
 /* HERO QUOTE */
 .hero-quote {
-  background-image: url('../assets/images/designbyherman_A_college_student_standing_on_a_modern_communi_7d22ec19-2440-427b-b16f-5a33ec5d236b_0.png');
+  background-image: url('../uploads/designbyherman_A_college_student_standing_on_a_modern_communi_7d22ec19-2440-427b-b16f-5a33ec5d236b_0.png');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -153,7 +153,7 @@ body::-webkit-scrollbar {
   border-radius: 99px;
   margin-bottom: 12px;
 }
-.why-card h2 {
+.why-card :is(h1,h2) {
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 600;
@@ -264,7 +264,7 @@ button:focus-visible,
   color: var(--faint);
   margin-bottom: 5px;
 }
-.sched-inner h3 {
+.sched-inner :is(h2,h3) {
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 600;
@@ -526,7 +526,7 @@ button:focus-visible,
 
 /* BB MOCK */
 .bb-wrap { margin: 12px 16px 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
-.bb-wrap h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.2px; }
+.bb-wrap :is(h2,h3) { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.2px; }
 .bb-wrap .section-sub { font-size: 14px; color: #344054; margin-bottom: 14px; }
 .bb-mock-frame {
   background: var(--card);
@@ -590,7 +590,7 @@ button:focus-visible,
 
 /* VIDEO */
 .video-wrap { margin: 12px 16px 0; }
-.video-wrap h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.2px; }
+.video-wrap :is(h2,h3) { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.2px; }
 .video-wrap .section-sub { font-size: 14px; color: #344054; margin-bottom: 14px; }
 .video-card {
   border-radius: var(--radius);
@@ -670,7 +670,7 @@ button:focus-visible,
 
 /* EVAL WINDOWS */
 .windows-wrap { margin: 12px 16px 0; background: var(--card); border-radius: var(--radius); overflow: hidden; padding: 20px 20px 20px; border: 1px solid var(--border); }
-.windows-wrap h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.2px; }
+.windows-wrap :is(h2,h3) { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.2px; }
 .windows-wrap .section-sub { font-size: 14px; color: #344054; margin-bottom: 14px; }
 .win-toggle {
   display: flex;
@@ -829,7 +829,7 @@ button:focus-visible,
 
 /* FORMS */
 .forms-wrap { margin: 12px 16px 0; }
-.forms-wrap h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.2px; }
+.forms-wrap :is(h2,h3) { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.2px; }
 .forms-wrap .section-sub { font-size: 14px; color: #344054; margin-bottom: 14px; }
 .forms-group {
   background: transparent;
@@ -891,7 +891,7 @@ button:focus-visible,
 
 /* FULL FAQ */
 .faq-full-wrap { margin: 12px 16px 0; }
-.faq-full-wrap h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.2px; }
+.faq-full-wrap :is(h2,h3) { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.2px; }
 .faq-full-wrap .section-sub { font-size: 14px; color: #344054; margin-bottom: 14px; }
 .faq-full-group { }
 .faq-full-item { border-bottom: 1px solid var(--border); }
@@ -1032,9 +1032,26 @@ button:focus-visible,
   color: var(--muted);
   outline: none;
 }
+
+.sel-control { position: relative; }
+.sel-chip-clear { position: absolute; top: 50%; inset-inline-end: 38px; transform: translateY(-50%); }
+.sel-chip-clear[hidden] { display: none; }
+.sheet-close { min-inline-size: 36px; min-block-size: 36px; }
+.sel-chip-clear { min-inline-size: 47px; min-block-size: 47px; }
+.btn-confirm { min-block-size: 47px; }
+.sel-btn.filled .sel-trigger-content { padding-inline-end: 34px; }
+.sel-chip-clear:focus-visible, .sheet-opt:focus-visible { outline: 2px solid var(--plum); outline-offset: -2px; }
+.sheet-body { min-height: 0; }
+.sheet-body:focus-visible { outline: 2px solid var(--plum); outline-offset: -2px; }
+.sheet-opt[role="button"] { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
 </style>
 </head>
 <body>
+<main id="prototype-content" aria-label="Course evaluation prototype">
 
 <!-- LANG BAR -->
 <!-- HERO QUOTE -->
@@ -1051,9 +1068,9 @@ button:focus-visible,
 <div class="card why-card">
 
   <!-- Zone 1: Motivation -->
-  <h2>Your opinion matters</h2>
+  <h1>Your opinion matters</h1>
   <p style="font-size:14px;color:#344054;line-height:1.5;margin-bottom:8px;">Student feedback helps instructors develop, modify, and improve their courses for future students like you.</p>
-  <a href="#" class="text-link" style="display:inline-block;margin-bottom:0;">Learn more</a>
+  <span  class="text-link" style="display:inline-block;margin-bottom:0;">Learn more</span>
 
   <!-- Divider -->
   <div style="height:1px;background:rgba(0,0,0,0.12);margin:20px 0;"></div>
@@ -1062,7 +1079,7 @@ button:focus-visible,
   <p style="font-size:14px;line-height:1.5;color:#344054;margin-bottom:16px;">First, check your course dates and evaluation window. If open, start your evaluation below.</p>
 
   <div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
-    <a href="#" onclick="openInfoSheet();return false;"
+    <a href="#" aria-haspopup="dialog" aria-controls="infoSheet" onclick="openInfoSheet();return false;"
       style="display:inline-flex;align-items:center;gap:6px;background:#f0ebff;color:#4a1d96;font-size:13px;font-weight:600;padding:8px 16px;border-radius:40px;text-decoration:none;transition:background .15s,transform .15s;"
       onmouseover="this.style.background='#e0d6fa';this.style.transform='scale(0.97)'"
       onmouseout="this.style.background='#f0ebff';this.style.transform='scale(1)'">
@@ -1079,7 +1096,7 @@ button:focus-visible,
 <!-- SCHEDULING CARD -->
 <div class="sched-card">
   <div class="sched-inner">
-    <h3>Never miss your evaluation dates</h3>
+    <h2>Never miss your evaluation dates</h2>
     <p class="sched-sub">Choose the option that matches your course schedule, then add a reminder to your calendar.</p>
 
     <div class="step-row" style="margin-bottom:0;">
@@ -1087,16 +1104,18 @@ button:focus-visible,
       <div class="step-lbl on" id="label1"></div>
     </div>
 
-    <!-- Trigger button -->
-    <div class="sel-btn" id="selTrigger" role="button" tabindex="0" onclick="openSelSheet()" onkeydown="handleSelTriggerKey(event)">
-      <span class="sel-trigger-content">
-        <span id="triggerText">Choose your course length</span>
-        <span class="sel-chip" id="selectedChip" hidden>
-          <span class="sel-chip-text" id="selectedChipText"></span>
-          <button type="button" class="sel-chip-clear" onclick="clearSelectedCourseLength(event)" aria-label="Clear selected course length">&times;</button>
+    <!-- Trigger button and independent clear control -->
+    <div class="sel-control">
+      <button type="button" class="sel-btn" id="selTrigger" aria-haspopup="dialog" aria-controls="selSheet" onclick="openSelSheet()">
+        <span class="sel-trigger-content">
+          <span id="triggerText">Choose your course length</span>
+          <span class="sel-chip" id="selectedChip" hidden>
+            <span class="sel-chip-text" id="selectedChipText"></span>
+          </span>
+          <span class="sel-chevron" id="chevron" aria-hidden="true">&#9660;</span>
         </span>
-        <span class="sel-chevron" id="chevron">&#9660;</span>
-      </span>
+      </button>
+      <button type="button" class="sel-chip-clear" hidden onclick="clearSelectedCourseLength(event)" aria-label="Clear selected course length">&times;</button>
     </div>
 
     <!-- Split display strip -->
@@ -1119,17 +1138,17 @@ button:focus-visible,
     </div>
     <p class="step-detail" id="windowDetail"></p>
     <button class="btn-cal off" id="btnCal" onclick="handleCal()" disabled>Add reminder to calendar</button>
-    <p class="cal-helper" id="helper">We'll add a reminder 3 days before your window closes. You can move it earlier or later in your calendar if needed.</p>
+    <p class="cal-helper" id="helper" role="status">We'll add a reminder 3 days before your window closes. You can move it earlier or later in your calendar if needed.</p>
   </div>
 </div>
 
 <!-- BLACKBOARD MOCK -->
 <div class="bb-wrap card" style="margin: 12px 16px 0; padding: 20px 20px 0;">
-  <h3>Where to find your course evaluations in Blackboard</h3>
+  <h2>Where to find your course evaluations in Blackboard</h2>
   <p class="section-sub" style="font-size:14px;color:#344054;line-height:1.5;margin-bottom:14px;">Open Blackboard and select “Course Evaluations” from the left-hand menu.</p>
   <div class="bb-mock-frame">
-    <a href="../assets/images/StudentBbPanel-768x358.webp" target="_blank" rel="noopener">
-      <img class="bb-image" src="../assets/images/StudentBbPanel-768x358.webp" width="768" height="358" alt="Student Evaluation Panel in Blackboard">
+    <a href="../uploads/StudentBbPanel-768x358.webp" target="_blank" rel="noopener">
+      <img class="bb-image" src="../uploads/StudentBbPanel-768x358.webp" width="768" height="358" alt="Student Evaluation Panel in Blackboard">
     </a>
     <div class="bb-caption">Example: Student Evaluation Panel in Blackboard (click to expand)</div>
   </div>
@@ -1138,7 +1157,7 @@ button:focus-visible,
 <!-- VIDEO + FAQ -->
 <div class="video-wrap">
   <div class="video-card">
-    <div class="video-thumb" role="button" tabindex="0" aria-label="Play Course Evaluations with R.B. video" onclick="playMainVideo()" onkeydown="handleVideoKey(event)">
+    <div class="video-thumb" role="button" tabindex="0" aria-label="Play Course Evaluations with R.B. – Spring 2026" onclick="playMainVideo()" onkeydown="handleVideoKey(event)">
       <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></div>
       <div class="video-overlay-txt">Course Evaluations with R.B. – Spring 2026</div>
     </div>
@@ -1150,17 +1169,17 @@ button:focus-visible,
       <div class="video-dur">4:32</div>
     </div>
   </div>
-  <a href="https://youtu.be/swAc1jas5cc" target="_blank" rel="noopener" class="text-link" style="display:inline-block;margin-bottom:18px;">Watch in Spanish</a>
+  <a href="https://youtu.be/swAc1jas5cc" hreflang="es" target="_blank" rel="noopener" class="text-link" style="display:inline-block;margin-bottom:18px;">Watch in Spanish</a>
   <div class="faq-list-inline">
     <div class="faq-item-inline open">
-      <button class="faq-trigger-inline" onclick="newToggleFaq(this)">
+      <button class="faq-trigger-inline" aria-expanded="true" onclick="newToggleFaq(this)">
         <span class="faq-q-inline">When do I submit my evaluations?</span>
         <svg class="faq-chev-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg>
       </button>
       <div class="faq-ans-inline">Evaluation windows vary by course length. Find your course type in the Evaluation Windows section below, then check your open window dates.</div>
     </div>
     <div class="faq-item-inline">
-      <button class="faq-trigger-inline" onclick="newToggleFaq(this)">
+      <button class="faq-trigger-inline" aria-expanded="false" onclick="newToggleFaq(this)">
         <span class="faq-q-inline">How do I submit my evaluations?</span>
         <svg class="faq-chev-inline" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg>
       </button>
@@ -1171,34 +1190,34 @@ button:focus-visible,
 
 <!-- EVALUATION WINDOWS -->
 <div class="windows-wrap">
-  <h3>Evaluation windows</h3>
+  <h2>Evaluation windows</h2>
   <p class="section-sub">See your course dates and when evaluations are open.</p>
   <div class="win-toggle" role="group" aria-label="Select semester">
-    <button class="win-toggle-opt win-toggle-opt--active" data-season="spring" onclick="switchWinSeason('spring')">Spring 2026</button>
-    <button class="win-toggle-opt" data-season="summer" onclick="switchWinSeason('summer')">Summer 2026</button>
+    <button class="win-toggle-opt win-toggle-opt--active" aria-pressed="true" data-season="spring" onclick="switchWinSeason('spring')">Spring 2026</button>
+    <button class="win-toggle-opt" aria-pressed="false" data-season="summer" onclick="switchWinSeason('summer')">Summer 2026</button>
   </div>
   <div id="win-rows"></div>
 </div>
 
 <!-- FORMS DIRECTORY -->
 <div class="card" style="margin: 12px 16px 0; padding: 20px 20px 12px;">
-  <h3 style="font-size:18px;font-weight:600;color:var(--ink);margin-bottom:3px;letter-spacing:-0.2px;">Course evaluation forms</h3>
+  <h2 style="font-size:18px;font-weight:600;color:var(--ink);margin-bottom:3px;letter-spacing:-0.2px;">Course evaluation forms</h2>
   <p class="section-sub" style="font-size:14px;color:#344054;line-height:1.5;margin-bottom:16px;">Use these forms if your evaluation isn't available in Blackboard.</p>
 
   <div class="forms-group">
     <div class="forms-card">
       <div class="forms-card-header"><div class="forms-group-label">Academic Programs</div></div>
       <div class="forms-list">
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">C_CLINICAL</div><div class="forms-row-type">Clinical</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">Cooperative</div><div class="forms-row-type">Cooperative</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">Practicum</div><div class="forms-row-type">Practicum</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">Internship</div><div class="forms-row-type">Internship</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">Lab_Asynchronous</div><div class="forms-row-type">ONL/HYD with lab</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">Lab_Synchronous</div><div class="forms-row-type">F2F/HYC/HYFLX/DLS with lab</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">LecLab_Asynchronous</div><div class="forms-row-type">ONL/HYD with lab and lecture</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">LecLab_Synchronous</div><div class="forms-row-type">F2F/HYC/HYFLX/DLS with lab and lecture</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">Lec_Asynchronous</div><div class="forms-row-type">ONL/HYD</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">Lec_Synchronous</div><div class="forms-row-type">F2F/HYC/HYFLX/DLS</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">C_CLINICAL</div><div class="forms-row-type">Clinical</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">Cooperative</div><div class="forms-row-type">Cooperative</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">Practicum</div><div class="forms-row-type">Practicum</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">Internship</div><div class="forms-row-type">Internship</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">Lab_Asynchronous</div><div class="forms-row-type">ONL/HYD with lab</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">Lab_Synchronous</div><div class="forms-row-type">F2F/HYC/HYFLX/DLS with lab</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">LecLab_Asynchronous</div><div class="forms-row-type">ONL/HYD with lab and lecture</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">LecLab_Synchronous</div><div class="forms-row-type">F2F/HYC/HYFLX/DLS with lab and lecture</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">Lec_Asynchronous</div><div class="forms-row-type">ONL/HYD</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">Lec_Synchronous</div><div class="forms-row-type">F2F/HYC/HYFLX/DLS</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
       </div>
     </div>
   </div>
@@ -1209,11 +1228,11 @@ button:focus-visible,
     <div class="forms-card">
       <div class="forms-card-header"><div class="forms-group-label">Adult Education</div></div>
       <div class="forms-list">
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">AE Career Pathway</div><div class="forms-row-type">Career Pathways</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">AE College Prep</div><div class="forms-row-type">College Prep</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">AE ESL RW</div><div class="forms-row-type">ESL Reading and Writing</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">AE ESL Basic</div><div class="forms-row-type">Adult Education ESL Basic</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">AE HSE</div><div class="forms-row-type">High School Equivalency</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">AE Career Pathway</div><div class="forms-row-type">Career Pathways</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">AE College Prep</div><div class="forms-row-type">College Prep</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">AE ESL RW</div><div class="forms-row-type">ESL Reading and Writing</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">AE ESL Basic</div><div class="forms-row-type">Adult Education ESL Basic</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">AE HSE</div><div class="forms-row-type">High School Equivalency</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
       </div>
     </div>
   </div>
@@ -1224,7 +1243,7 @@ button:focus-visible,
     <div class="forms-card">
       <div class="forms-card-header"><div class="forms-group-label">Continuing Education</div></div>
       <div class="forms-list">
-        <a class="forms-row" href="#"><div class="forms-row-main"><div class="forms-row-name">CE Evaluation Form</div><div class="forms-row-type">Continuing Education courses</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></a>
+        <span class="forms-row" ><div class="forms-row-main"><div class="forms-row-name">CE Evaluation Form</div><div class="forms-row-type">Continuing Education courses</div></div><svg class="form-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 2l5 5-5 5"/></svg></span>
       </div>
     </div>
   </div>
@@ -1232,28 +1251,28 @@ button:focus-visible,
 
 <!-- FULL FAQ -->
 <div class="card" style="margin: 12px 16px 0; padding: 20px 20px 12px;">
-  <h3 style="font-size:18px;font-weight:600;color:var(--ink);margin-bottom:3px;letter-spacing:-0.2px;">Frequently asked questions</h3>
+  <h2 style="font-size:18px;font-weight:600;color:var(--ink);margin-bottom:3px;letter-spacing:-0.2px;">Frequently asked questions</h2>
   <p class="section-sub" style="font-size:14px;color:#344054;line-height:1.5;margin-bottom:16px;">Common questions about course evaluations.</p>
   <div class="faq-full-group" style="border-top: 1px solid var(--border);">
     <div class="faq-full-item open">
-      <button class="faq-full-trigger" onclick="toggleFaq(this)"><span class="faq-full-q">I selected 'Course Evaluation' in Blackboard but don't see the survey.</span><svg class="faq-full-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg></button>
-      <div class="faq-full-body">This is likely because the survey is not open yet. Check the evaluation windows above to see if your survey is currently open. If it is during your survey period and you still don't see it, contact <a href="#">facultyevaluation@austincc.edu</a> – our staff will look into it.</div>
+      <button class="faq-full-trigger" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-full-q">I selected 'Course Evaluation' in Blackboard but don't see the survey.</span><svg class="faq-full-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg></button>
+      <div class="faq-full-body">This is likely because the survey is not open yet. Check the evaluation windows above to see if your survey is currently open. If it is during your survey period and you still don't see it, contact <span >facultyevaluation@austincc.edu</span> – our staff will look into it.</div>
     </div>
     <div class="faq-full-item">
-      <button class="faq-full-trigger" onclick="toggleFaq(this)"><span class="faq-full-q">Why can't I see the labels (e.g. Strongly Disagree, Agree…) on some questions?</span><svg class="faq-full-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg></button>
+      <button class="faq-full-trigger" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-full-q">Why can't I see the labels (e.g. Strongly Disagree, Agree…) on some questions?</span><svg class="faq-full-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg></button>
       <div class="faq-full-body">This can be caused by settings on your mobile device. We strongly suggest switching to another device or browser. Most questions follow: Strongly disagree &rarr; Disagree &rarr; Neither &rarr; Agree &rarr; Strongly agree &rarr; Not Applicable.</div>
     </div>
     <div class="faq-full-item">
-      <button class="faq-full-trigger" onclick="toggleFaq(this)"><span class="faq-full-q">What do I do if I miss the survey window?</span><svg class="faq-full-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg></button>
-      <div class="faq-full-body">We're unable to extend surveys – doing so affects all students in the course. You can still share feedback directly with your instructor or department chair via the <a href="#">ACC directory</a>.</div>
+      <button class="faq-full-trigger" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-full-q">What do I do if I miss the survey window?</span><svg class="faq-full-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg></button>
+      <div class="faq-full-body">We're unable to extend surveys – doing so affects all students in the course. You can still share feedback directly with your instructor or department chair via the <span >ACC directory</span>.</div>
     </div>
     <div class="faq-full-item">
-      <button class="faq-full-trigger" onclick="toggleFaq(this)"><span class="faq-full-q">What do we achieve by participating in course evaluation surveys?</span><svg class="faq-full-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg></button>
+      <button class="faq-full-trigger" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-full-q">What do we achieve by participating in course evaluation surveys?</span><svg class="faq-full-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg></button>
       <div class="faq-full-body">Student feedback helps instructors develop, modify, and improve their courses. Departments use evaluation results when assessing teaching effectiveness – your input directly shapes education quality at ACC.</div>
     </div>
     <div class="faq-full-item">
-      <button class="faq-full-trigger" onclick="toggleFaq(this)"><span class="faq-full-q">What do I do if I don't see the course evaluation link in Blackboard?</span><svg class="faq-full-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg></button>
-      <div class="faq-full-body">The instructor hasn't added the link yet. Ask them to follow the <a href="#">video tutorial</a>. Alternatively, use the direct forms in the Course Evaluation Forms section above.</div>
+      <button class="faq-full-trigger" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-full-q">What do I do if I don't see the course evaluation link in Blackboard?</span><svg class="faq-full-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6l4 4 4-4"/></svg></button>
+      <div class="faq-full-body">The instructor hasn't added the link yet. Ask them to follow the <span >video tutorial</span>. Alternatively, use the direct forms in the Course Evaluation Forms section above.</div>
     </div>
   </div>
 </div>
@@ -1265,57 +1284,59 @@ button:focus-visible,
   <p>Need help accessing your evaluation or finding your survey? We can help.</p>
   <div class="contact-actions">
     <a href="mailto:facultyevaluation@austincc.edu" class="btn-contact-primary">Email our team</a>
-    <a href="#" class="btn-contact-secondary">Visit the help center</a>
+    <span  class="btn-contact-secondary">Visit the help center</span>
   </div>
   <div class="contact-link-row">
-    <a href="#" class="contact-link-btn">Student News</a>
-    <a href="#" class="contact-link-btn">Events</a>
-    <a href="#" class="contact-link-btn">Student Beat</a>
+    <span  class="contact-link-btn">Student News</span>
+    <span  class="contact-link-btn">Events</span>
+    <span  class="contact-link-btn">Student Beat</span>
   </div>
 </div>
 
+</main>
+
 <!-- OVERLAY -->
-<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<div class="overlay" id="overlay" aria-hidden="true" onclick="closeAll()"></div>
 
 <!-- SHEET: Course Length Selector -->
-<div class="sheet" id="selSheet">
+<div class="sheet" id="selSheet" role="dialog" aria-modal="true" aria-labelledby="sel-sheet-title" inert>
   <div class="sheet-handle-row"><div class="sheet-handle"></div></div>
   <div class="sheet-hd">
     <div class="sheet-hd-row">
       <div>
-        <div class="sheet-hd-title">Select course length</div>
+        <div class="sheet-hd-title" id="sel-sheet-title">Select course length</div>
         <div class="sheet-hd-sub">Select the option that matches your course start and end dates</div>
       </div>
       <button class="sheet-close" onclick="closeAll()" aria-label="Close course length selector">×</button>
     </div>
     <div class="course-term-toggle" role="group" aria-label="Select term">
-      <button class="course-term-toggle-btn course-term-toggle-btn--active" data-term="spring" onclick="switchCourseSelectorTerm('spring')">Spring 2026</button>
-      <button class="course-term-toggle-btn" data-term="summer" onclick="switchCourseSelectorTerm('summer')">Summer 2026</button>
+      <button class="course-term-toggle-btn course-term-toggle-btn--active" aria-pressed="true" data-term="spring" onclick="switchCourseSelectorTerm('spring')">Spring 2026</button>
+      <button class="course-term-toggle-btn" aria-pressed="false" data-term="summer" onclick="switchCourseSelectorTerm('summer')">Summer 2026</button>
     </div>
   </div>
-  <div class="sheet-body" id="selSheetBody"></div>
+  <div class="sheet-body" id="selSheetBody" role="group" aria-label="Course length options"></div>
   <div class="sheet-foot">
     <button class="btn-confirm" id="btnConfirm" onclick="confirmSel()" disabled>Confirm</button>
   </div>
 </div>
 
 <!-- SHEET: Info (evaluation dates overview) -->
-<div class="sheet" id="infoSheet">
+<div class="sheet" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="info-sheet-title" inert>
   <div class="sheet-handle-row"><div class="sheet-handle"></div></div>
   <div class="sheet-hd">
     <div class="sheet-hd-row">
       <div>
-        <div class="sheet-hd-title">Evaluation windows</div>
+        <div class="sheet-hd-title" id="info-sheet-title">Evaluation windows</div>
         <div class="sheet-hd-sub">Select a term to view course evaluation dates.</div>
       </div>
       <button class="sheet-close" onclick="closeAll()" aria-label="Close evaluation windows">×</button>
     </div>
     <div class="info-term-toggle" role="group" aria-label="Select term">
-      <button class="info-term-toggle-btn info-term-toggle-btn--active" data-term="spring" onclick="switchInfoSheetTerm('spring')">Spring 2026</button>
-      <button class="info-term-toggle-btn" data-term="summer" onclick="switchInfoSheetTerm('summer')">Summer 2026</button>
+      <button class="info-term-toggle-btn info-term-toggle-btn--active" aria-pressed="true" data-term="spring" onclick="switchInfoSheetTerm('spring')">Spring 2026</button>
+      <button class="info-term-toggle-btn" aria-pressed="false" data-term="summer" onclick="switchInfoSheetTerm('summer')">Summer 2026</button>
     </div>
   </div>
-  <div class="sheet-body" id="infoSheetBody"></div>
+  <div class="sheet-body" id="infoSheetBody" tabindex="0" role="region" aria-label="Evaluation window dates"></div>
 </div>
 
 <script>
@@ -1372,9 +1393,6 @@ function getAccessibleCourseLabel(label) {
 function formatSheetDateRange(range) {
   return range;
 }
-function getCourseOptionAriaLabel(o) {
-  return getAccessibleCourseLabel(o.label) + '. Course dates ' + o.course + '. Evaluation window ' + o.eval + '. Status: ' + getStatusLabel(o.status) + '.';
-}
 
 let selectedTerm = 'spring';
 let picked = null;
@@ -1383,7 +1401,7 @@ function buildSelSheet() {
   const body = document.getElementById('selSheetBody');
   const opts = getCurrentTermOptions();
   body.innerHTML = opts.map(o => `
-    <div class="sheet-opt${picked===o.id?' picked':''}" data-id="${o.id}" onclick="pickOpt('${o.id}')" aria-label="${getCourseOptionAriaLabel(o)}">
+    <div class="sheet-opt${picked===o.id?' picked':''}" data-id="${o.id}" role="button" tabindex="0" aria-pressed="${picked===o.id}" onclick="pickOpt('${o.id}')">
       <div class="radio-ring"><div class="radio-fill"></div></div>
       <div class="opt-body">
         <div class="opt-head">
@@ -1458,6 +1476,7 @@ function switchInfoSheetTerm(term) {
   infoSheetTerm = term;
   document.querySelectorAll('.info-term-toggle-btn').forEach(function(btn) {
     btn.classList.toggle('info-term-toggle-btn--active', btn.dataset.term === term);
+    btn.setAttribute('aria-pressed', String(btn.dataset.term === term));
   });
   buildInfoSheet(term);
 }
@@ -1470,11 +1489,11 @@ function openSelSheet() {
   }
   document.querySelectorAll('.course-term-toggle-btn').forEach(function(btn) {
     btn.classList.toggle('course-term-toggle-btn--active', btn.dataset.term === selectedTerm);
+    btn.setAttribute('aria-pressed', String(btn.dataset.term === selectedTerm));
   });
   buildSelSheet();
   document.getElementById('btnConfirm').disabled = !picked;
-  document.getElementById('selSheet').classList.add('open');
-  document.getElementById('overlay').classList.add('open');
+  showSheet('selSheet');
   document.getElementById('chevron').classList.add('open');
 }
 
@@ -1482,6 +1501,7 @@ function switchCourseSelectorTerm(term) {
   selectedTerm = term;
   document.querySelectorAll('.course-term-toggle-btn').forEach(function(btn) {
     btn.classList.toggle('course-term-toggle-btn--active', btn.dataset.term === term);
+    btn.setAttribute('aria-pressed', String(btn.dataset.term === term));
   });
   buildSelSheet();
   const pickedInThisTerm = getCurrentTermOptions().some(function(o) { return o.id === picked; });
@@ -1492,17 +1512,54 @@ function openInfoSheet() {
   infoSheetTerm = 'spring';
   document.querySelectorAll('.info-term-toggle-btn').forEach(function(btn) {
     btn.classList.toggle('info-term-toggle-btn--active', btn.dataset.term === 'spring');
+    btn.setAttribute('aria-pressed', String(btn.dataset.term === 'spring'));
   });
   buildInfoSheet('spring');
-  document.getElementById('infoSheet').classList.add('open');
-  document.getElementById('overlay').classList.add('open');
+  showSheet('infoSheet');
 }
+
+let activeSheet = null;
+let sheetOpener = null;
+
+function showSheet(id) {
+  activeSheet = document.getElementById(id);
+  sheetOpener = document.activeElement;
+  activeSheet.inert = false;
+  activeSheet.classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('prototype-content').inert = true;
+  activeSheet.querySelector('.sheet-close').focus({preventScroll:true});
+}
+
+document.addEventListener('keydown', event => {
+  if (!activeSheet) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeAll();
+  } else if (event.key === 'Tab') {
+    const stops = [...activeSheet.querySelectorAll('button:not(:disabled), [tabindex="0"]')];
+    const first = stops[0], last = stops[stops.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  } else if ((event.key === ' ' || event.key === 'Enter') && event.target.matches('.sheet-opt[role="button"]')) {
+    event.preventDefault();
+    event.target.click();
+  }
+});
 
 function closeAll() {
   const selSheet = document.getElementById('selSheet');
   // if selection sheet was open and nothing is picked, reset the UI
   if (selSheet.classList.contains('open') && !picked) clearSelection();
-  document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.sheet').forEach(sheet => { sheet.classList.remove('open'); sheet.inert = true; });
+  document.getElementById('prototype-content').inert = false;
+  if (activeSheet && sheetOpener) sheetOpener.focus({preventScroll:true});
+  activeSheet = sheetOpener = null;
   document.getElementById('overlay').classList.remove('open');
   document.getElementById('chevron').classList.remove('open');
 }
@@ -1511,23 +1568,16 @@ function pickOpt(id) {
   // tap again to deselect
   if (picked === id) {
     picked = null;
-    document.querySelectorAll('.sheet-opt').forEach(el => el.classList.remove('picked'));
+    document.querySelectorAll('.sheet-opt[aria-pressed]').forEach(el => { el.classList.remove('picked'); el.setAttribute('aria-pressed', 'false'); });
     document.getElementById('btnConfirm').disabled = true;
     return;
   }
   picked = id;
-  document.querySelectorAll('.sheet-opt').forEach(el => {
+  document.querySelectorAll('.sheet-opt[aria-pressed]').forEach(el => {
     el.classList.toggle('picked', el.dataset.id === id);
+    el.setAttribute('aria-pressed', String(el.dataset.id === id));
   });
   document.getElementById('btnConfirm').disabled = false;
-}
-
-function handleSelTriggerKey(event) {
-  if (event.target.closest('.sel-chip-clear')) return;
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault();
-    openSelSheet();
-  }
 }
 
 function setCourseLengthTrigger(label) {
@@ -1537,11 +1587,14 @@ function setCourseLengthTrigger(label) {
   document.getElementById('selectedChipText').textContent = label || '';
   triggerText.hidden = hasSelection;
   selectedChip.hidden = !hasSelection;
+  document.querySelector('.sel-chip-clear').hidden = !hasSelection;
+  document.getElementById('selTrigger').setAttribute('aria-label', hasSelection ? label+', change course length' : 'Choose your course length');
 }
 
 function clearSelectedCourseLength(event) {
   event.preventDefault();
   event.stopPropagation();
+  document.getElementById('selTrigger').focus({preventScroll:true});
   clearSelection();
 }
 
@@ -1555,6 +1608,7 @@ function playMainVideo() {
   thumb.removeAttribute('aria-label');
   thumb.removeAttribute('onclick');
   thumb.removeAttribute('onkeydown');
+  thumb.querySelector('iframe').focus();
 }
 
 function handleVideoKey(event) {
@@ -1579,8 +1633,10 @@ function confirmSel() {
   document.getElementById('windowDetail').innerHTML = '';
   const btn = document.getElementById('btnCal');
   btn.className = 'btn-cal on';
+  btn.textContent = 'Add reminder to calendar';
   btn.disabled = false;
   document.getElementById('helper').className = 'cal-helper on';
+  document.getElementById('helper').textContent = "We'll add a reminder 3 days before your window closes. You can move it earlier or later in your calendar if needed.";
   closeAll();
 }
 
@@ -1590,14 +1646,6 @@ function handleCal() {
   btn.className = 'btn-cal done';
   btn.textContent = '✓ Reminder added';
   document.getElementById('helper').textContent = 'Check your calendar app – the reminder has been added.';
-  setTimeout(function() {
-    clearSelection();
-    btn.className = 'btn-cal off';
-    btn.textContent = 'Add reminder to calendar';
-    btn.disabled = true;
-    document.getElementById('helper').className = 'cal-helper';
-    document.getElementById('helper').textContent = 'We\'ll add a reminder 3 days before your window closes. You can move it earlier or later in your calendar if needed.';
-  }, 5000);
 }
 
 function handleStart() {
@@ -1612,12 +1660,12 @@ function handleStart() {
 
 function toggleFaq(trigger) {
   const item = trigger.closest('.faq-full-item');
-  item.classList.toggle('open');
+  trigger.setAttribute('aria-expanded', String(item.classList.toggle('open')));
 }
 
 function newToggleFaq(trigger) {
   const item = trigger.closest('.faq-item-inline');
-  item.classList.toggle('open');
+  trigger.setAttribute('aria-expanded', String(item.classList.toggle('open')));
 }
 
 const WIN_DATA = {
@@ -1720,6 +1768,7 @@ function renderWinRows(season) {
 function switchWinSeason(season) {
   document.querySelectorAll('.win-toggle-opt').forEach(function(btn) {
     btn.classList.toggle('win-toggle-opt--active', btn.dataset.season === season);
+    btn.setAttribute('aria-pressed', String(btn.dataset.season === season));
   });
   renderWinRows(season);
 }
@@ -1745,6 +1794,7 @@ function clearSelection() {
   calBtn.disabled = true;
   calBtn.textContent = 'Add reminder to calendar';
   document.getElementById('helper').className = 'cal-helper';
+  document.getElementById('helper').textContent = "We'll add a reminder 3 days before your window closes. You can move it earlier or later in your calendar if needed.";
   document.getElementById('chevron').classList.remove('open');
   document.getElementById('btnConfirm').disabled = true;
 }
@@ -1757,7 +1807,7 @@ function openPrototypeSheet(sheetName) {
   prototypeSheetTimer = window.setTimeout(function() {
     var target = sheetName === 'calendar' ? document.querySelector('.sched-card') : document.getElementById('infoFlowAnchor');
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: sheetName === 'calendar' ? 'center' : 'start' });
+      target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: sheetName === 'calendar' ? 'center' : 'start' });
     }
     prototypeSheetOpenTimer = window.setTimeout(function() {
       if (sheetName === 'info') {

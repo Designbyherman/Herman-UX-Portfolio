@@ -1,0 +1,142 @@
+/* Shared portfolio typography — approved monochrome direction, 2026-10-28.
+   Canonical text roles for case studies and their reference specimens.
+   Imported once by Koto Wireframe.dc (16).html; scoped to the owning wrappers.
+   Declare light surfaces explicitly. Component geometry, state, and spacing
+   remain in component styles. See typography.md for ownership and exceptions. */
+.portfolio-typography {
+  --pt-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  --pt-section-size: clamp(2.5rem, 4vw, 3.5rem);
+  --pt-section-leading: 1.08;
+  --pt-claim-size: clamp(1.625rem, 2.2vw, 1.875rem);
+  --pt-claim-leading: 1.22;
+  --pt-takeaway-size: 1.25rem;
+  --pt-takeaway-leading: 1.35;
+  --pt-body-size: 1rem;
+  --pt-body-leading: 1.65;
+  --pt-support-size: .9375rem;
+  --pt-id-size: .875rem;
+  --pt-note-size: .8125rem;
+  --pt-control-size: 1rem;
+  --pt-body: "Inter", system-ui, sans-serif;
+  --pt-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --pt-ink: #f4f4f4;
+  --pt-kicker-color: #ffffff;
+  --pt-body-ink: #d0d0d0;
+  --pt-muted: #b8b8b8;
+  --pt-note: #a7a7a7;
+  --pt-bg: #111111;
+  --pt-rule: #383838;
+}
+
+/* Macro hierarchy. A section name and its claim have different jobs. */
+:where(.portfolio-typography) .pt-section-name {
+  margin: 0;
+  color: var(--pt-ink);
+  font: 600 var(--pt-section-size)/var(--pt-section-leading) var(--pt-heading);
+  letter-spacing: -0.035em;
+}
+:where(.portfolio-typography) .pt-section-claim {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--pt-ink);
+  font: 700 var(--pt-claim-size)/var(--pt-claim-leading) var(--pt-heading);
+  letter-spacing: -0.025em;
+}
+:where(.portfolio-typography) .pt-takeaway {
+  margin: 0;
+  color: var(--pt-ink);
+  font: 600 var(--pt-takeaway-size)/var(--pt-takeaway-leading) var(--pt-heading);
+  letter-spacing: -0.012em;
+}
+:where(.portfolio-typography) .pt-key-insight {
+  margin: 0;
+  max-width: 54rem;
+  color: var(--pt-ink);
+  font: 600 clamp(1.625rem, 2.6vw, 2.25rem)/1.3 var(--pt-heading);
+  letter-spacing: -0.025em;
+}
+
+/* Reading copy. Keep the 16px body the center of the scale. */
+:where(.portfolio-typography) .pt-body {
+  margin: 0;
+  color: var(--pt-body-ink);
+  font: 400 var(--pt-body-size)/var(--pt-body-leading) var(--pt-body);
+}
+:where(.portfolio-typography) .pt-support {
+  margin: 0;
+  color: var(--pt-body-ink);
+  font: 400 var(--pt-support-size)/1.6 var(--pt-body);
+}
+
+/* Figure orientation: short identity labels stay below body size. */
+:where(.portfolio-typography) .pt-image-id {
+  display: block;
+  margin: 0 0 .5rem;
+  color: var(--pt-muted);
+  font: 500 var(--pt-id-size)/1.4 var(--pt-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:where(.portfolio-typography) .pt-context {
+  display: block;
+  margin: 0 0 .5rem;
+  color: var(--pt-muted);
+  font: 400 var(--pt-id-size)/1.4 var(--pt-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+:where(.portfolio-typography) .pt-figure-note {
+  display: block;
+  margin: .75rem 0 0;
+  color: var(--pt-note);
+  font: 400 var(--pt-note-size)/1.55 var(--pt-body);
+}
+
+/* Sparse editorial signpost; do not use for every image or card. */
+:where(.portfolio-typography) .pt-kicker {
+  display: block;
+  margin: 0 0 .75rem;
+  color: var(--pt-kicker-color, var(--pt-ink));
+  font: 500 .75rem/1.45 var(--pt-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* Interface controls are interactive and do not inherit figure-label styling. */
+:where(.portfolio-typography) .pt-control-label { font: 600 var(--pt-control-size)/1.35 var(--pt-body); }
+
+/* Special data role: pair a value with a named measure and its test context. */
+:where(.portfolio-typography) .pt-metric {
+  color: var(--pt-ink);
+  font: 700 clamp(2.25rem, 3.5vw, 3rem)/1.05 var(--pt-body);
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Preserve readable secondary text. Confirm color on the actual surface at implementation. */
+@media (max-width: 640px) {
+  :where(.portfolio-typography) .pt-section-name { font-size: 2.5rem; }
+  :where(.portfolio-typography) .pt-section-claim { font-size: 1.625rem; }
+}
+
+/* Text colors follow the actual surface; never apply light text to a light panel. */
+.portfolio-typography[data-pt-surface="light"],
+:where(.portfolio-typography) [data-pt-surface="light"] {
+  --pt-ink: #111111;
+  --pt-kicker-color: #111111;
+  --pt-body-ink: #3f3f3f;
+  --pt-muted: #676c74;
+  --pt-note: #676c74;
+  --pt-bg: #f8f8f6;
+  --pt-rule: #cfd3d9;
+}
+.portfolio-typography[data-pt-surface="dark"],
+:where(.portfolio-typography) [data-pt-surface="dark"] {
+  --pt-ink: #f4f4f4;
+  --pt-kicker-color: #ffffff;
+  --pt-body-ink: #d0d0d0;
+  --pt-muted: #b8b8b8;
+  --pt-note: #a7a7a7;
+  --pt-bg: #111111;
+  --pt-rule: #383838;
+}
