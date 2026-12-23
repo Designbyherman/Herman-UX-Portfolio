@@ -451,24 +451,22 @@
   pointer-events:none;
   opacity:0;
   visibility:hidden;
-  transform:translate(-50%, -50%) scale(.95);
+  transform:scale(.95);
+  transform-origin:0 100%;
   transition:opacity 140ms ease-out, transform 140ms ease-out, visibility 0s linear 140ms;
 }
 #wf-home .wf-work-cursor.is-active {
   opacity:1;
   visibility:visible;
-  transform:translate(-50%, -50%) scale(1);
+  transform:scale(1);
   transition-delay:0s;
 }
 #wf-home .wf-work-cursor-emoji {
   font:400 18px/1 "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", emoji;
   letter-spacing:0;
 }
-@media (any-hover:hover) and (any-pointer:fine) {
-  #wf-home .wf-work-card[data-work-cursor-active],
-  #wf-home .wf-work-card[data-work-cursor-active] .wf-work-hit {cursor:none}
-}
 #wf-home .wf-work-hit {
+  cursor:pointer;
   position:absolute;
   z-index:2;
   inset:0;
@@ -5367,9 +5365,49 @@ class Component extends DCLogic {
     let dismissedCard = null;
     let lastPoint = null;
 
+    // The pill trails the native cursor: up and to its right, easing toward it.
+    const GAP_X = 14;
+    const GAP_ABOVE = 10;
+    const GAP_BELOW = 30; // Clears the pointer hand when there is no room above.
+    const EDGE = 8;
+    const TRAIL_MS = 70; // Higher is looser.
+    const position = { x: 0, y: 0 };
+    const goal = { x: 0, y: 0 };
+    let frame = 0;
+    let frameTime = 0;
+
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const draw = () => { cursor.style.translate = `${position.x}px ${position.y}px`; };
+    const snap = () => {
+      stop();
+      Object.assign(position, goal);
+      draw();
+    };
+    const step = now => {
+      // Time-based, so the slack is the same at any refresh rate.
+      const ease = 1 - Math.exp(-Math.min(Math.max(now - frameTime, 0), 64) / TRAIL_MS);
+      frameTime = now;
+      position.x += (goal.x - position.x) * ease;
+      position.y += (goal.y - position.y) * ease;
+      if (Math.hypot(goal.x - position.x, goal.y - position.y) < .1) {
+        snap();
+        return;
+      }
+      draw();
+      frame = requestAnimationFrame(step);
+    };
+    const follow = () => {
+      if (frame) return;
+      frameTime = performance.now();
+      frame = requestAnimationFrame(step);
+    };
+
     const hide = () => {
+      stop();
       grid.removeAttribute('data-work-pointer');
-      if (activeCard) activeCard.removeAttribute('data-work-cursor-active');
       activeCard = null;
       lastPoint = null;
       cursor.classList.remove('is-active');
@@ -5387,20 +5425,18 @@ class Component extends DCLogic {
         return;
       }
 
-      // Clamp against the full-size pill, even while the entrance scale is animating.
-      const halfWidth = cursor.offsetWidth / 2;
-      const halfHeight = cursor.offsetHeight / 2;
-      const within = (point, half, size) => Math.max(half, Math.min(point, size - half));
-      cursor.style.left = within(x, halfWidth, document.documentElement.clientWidth) + 'px';
-      cursor.style.top = within(y, halfHeight, document.documentElement.clientHeight) + 'px';
+      // Layout size, so the entrance scale does not affect the edge limits.
+      const maxX = document.documentElement.clientWidth - cursor.offsetWidth - EDGE;
+      const above = y - GAP_ABOVE - cursor.offsetHeight;
+      goal.x = Math.max(EDGE, Math.min(x + GAP_X, maxX));
+      goal.y = above >= EDGE ? above : y + GAP_BELOW;
       lastPoint = { x, y };
 
-      if (activeCard !== card) {
-        if (activeCard) activeCard.removeAttribute('data-work-cursor-active');
-        cursor.classList.add('is-active');
-        card.setAttribute('data-work-cursor-active', '');
-        activeCard = card;
-      }
+      // Appear beside the cursor; only trail once visible.
+      if (this.prefersReducedMotion() || getComputedStyle(cursor).visibility === 'hidden') snap();
+      else follow();
+      activeCard = card;
+      cursor.classList.add('is-active');
     };
     const followMouse = event => {
       if (event.pointerType !== 'mouse') {
