@@ -474,6 +474,8 @@
   border:0;
   border-radius:inherit;
 }
+/* The hero frame is the placeholder until its image has fully loaded. */
+#wf-detail-media img:not([data-loaded]) {visibility:hidden}
 #wf-home .wf-work-hit:focus-visible {outline:2px solid var(--ink); outline-offset:2px}
 
   #wf-site-header .wf-editorial-name { font: inherit; color: var(--ink); font-weight: 650; }
@@ -3129,7 +3131,8 @@
 
   <div id="portfolio-case-main" tabindex="-1" style="{{ mainStyle }}">
     <div id="wf-detail-media" style="{{ mediaStyle }}">
-      <img src="{{ detailMediaImageSrc }}" alt="" style="{{ detailMediaArtStyle }}">
+      <!-- Keyed by project: a reused img keeps painting the previous hero until the new file decodes. -->
+      <img key="{{ selectedProjectCaseStudy }}" src="{{ detailMediaImageSrc }}" onLoad="{{ onDetailMediaLoad }}" alt="" style="{{ detailMediaArtStyle }}">
       <div style="{{ detailMediaLabelStyle }}">[ VIDEO / IMAGE — {{ selectedProjectName }} ]</div>
     </div>
 
@@ -8127,6 +8130,7 @@ class Component extends DCLogic {
       detailMediaArtStyle,
       detailMediaLabelStyle,
       detailMediaImageSrc,
+      onDetailMediaLoad: event => event.currentTarget.setAttribute('data-loaded', ''),
       introStyle,
       introLegacyGridStyle,
       hasProjectInfo,
