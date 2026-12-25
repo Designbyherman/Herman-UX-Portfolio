@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Visits from this browser</title>
+  <link rel="canonical" href="https://www.designbyherman.com/owner.html">
+  <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64">
+  <!-- No analytics on this page, so using it is never counted as a visit. -->
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font: 1.125rem/1.6 system-ui, sans-serif; background: #101010; color: #f2f0ec; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }
+    h1 { margin: 0 0 1rem; font: bold 2.25rem/1.15 Georgia, serif; }
+    p { margin: 0 0 1rem; }
+    #status { padding: 1rem 1.25rem; border: 1px solid #5c5c5c; border-radius: 8px; }
+    #status strong { display: block; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0; }
+    button { min-height: 48px; padding: 0 1.25rem; font: inherit; color: #f2f0ec; background: transparent; border: 1px solid #8a8a8a; border-radius: 8px; cursor: pointer; }
+    button.main { background: #f2f0ec; color: #101010; border-color: #f2f0ec; }
+    button[hidden] { display: none; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible, button:focus-visible { outline: 2px solid; outline-offset: 3px; }
+    .note { color: #b5b5b5; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Visits from this browser</h1>
+    <p>This page is for the site’s owner. It labels the owner’s own visits so they can be told apart from other people’s.</p>
+    <div id="status" role="status"><strong>This page needs JavaScript.</strong></div>
+    <div class="actions">
+      <button type="button" class="main" id="mark" hidden>Mark this browser as mine</button>
+      <button type="button" id="pause" hidden>Pause for testing</button>
+      <button type="button" id="remove" hidden>Remove the mark</button>
+    </div>
+    <p class="note">Changes apply to the next page you open. Reload any portfolio tab that is already open. The mark stays in this browser only and holds no personal details.</p>
+    <p><a href="/">Go to the portfolio</a></p>
+  </main>
+  <script>
+    (() => {
+      // Browsers save this per address, so always mark the one visitors use.
+      if (/(^|\.)designbyherman\.com$/.test(location.hostname) && location.origin !== 'https://www.designbyherman.com') {
+        location.replace('https://www.designbyherman.com/owner.html');
+        return;
+      }
+      const key = 'portfolio-traffic'; // js/analytics.js reads the same key
+      const el = (id) => document.getElementById(id);
+      const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+      const text = {
+        owner: ['Marked as mine.', 'Visits from this browser are sent to Analytics as owner traffic.'],
+        paused: ['Paused.', 'Visits from this browser count as an ordinary visitor until you turn the mark back on.'],
+        none: ['Not marked.', 'Visits from this browser count as an ordinary visitor.'],
+        blocked: ['This browser would not save the change.', 'Private browsing or a storage setting may be blocking it. Nothing changed.'],
+      };
+      const show = (problem) => {
+        const value = read();
+        const state = value === 'owner' || value === 'paused' ? value : 'none';
+        const [title, detail] = text[problem || state];
+        const strong = document.createElement('strong');
+        strong.textContent = title;
+        el('status').replaceChildren(strong, detail);
+        el('mark').textContent = state === 'paused' ? 'Turn the mark back on' : 'Mark this browser as mine';
+        el('mark').hidden = state === 'owner';
+        el('pause').hidden = state !== 'owner';
+        el('remove').hidden = state === 'none';
+      };
+      const set = (value, focus) => {
+        try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch { /* read back below */ }
+        show(read() === value ? '' : 'blocked');
+        if (!el(focus).hidden) el(focus).focus();
+      };
+      el('mark').addEventListener('click', () => set('owner', 'pause'));
+      el('pause').addEventListener('click', () => set('paused', 'mark'));
+      el('remove').addEventListener('click', () => set(null, 'mark'));
+      window.addEventListener('storage', () => show());
+      window.addEventListener('pageshow', () => show());
+      show();
+    })();
+  </script>
+</body>
+</html>

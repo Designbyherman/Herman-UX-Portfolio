@@ -12,7 +12,11 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
-  window.gtag('config', measurementId);
+  // Set only by /owner.html, in a browser the site owner chose to mark. Everyone else gets the plain config.
+  let owner = false;
+  try { owner = window.localStorage.getItem('portfolio-traffic') === 'owner'; } catch { /* storage blocked: count as a visitor */ }
+  if (owner) window.gtag('config', measurementId, { traffic_type: 'owner' });
+  else window.gtag('config', measurementId);
 
   const tag = document.createElement('script');
   tag.async = true;
